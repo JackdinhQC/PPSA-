@@ -1,0 +1,2195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PPSA QC App">
+  <meta name="theme-color" content="#002080">
+  <title>PPSA QC Mobile App — GLOBAL FURNITURE USA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;800&display=swap');
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      background-color: #e2e8f0;
+      margin: 0;
+      padding: 0;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* Giao diện dọc tối ưu cảm ứng trên màn hình điện thoại */
+    @media screen {
+      .app-tab-panel {
+        display: none;
+      }
+      .app-tab-panel.active {
+        display: block;
+      }
+
+      .slide-canvas {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto 16px auto;
+        background: #ffffff;
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+        padding: 14px;
+        border: 1px solid #cbd5e1;
+      }
+
+      .mobile-photo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      @media (max-width: 480px) {
+        .mobile-photo-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+
+    .photo-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+
+    .photo-dropzone {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background-color: #f1f5f9;
+    }
+
+    .photo-dropzone img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #ffffff;
+    }
+
+    .photo-dropzone img.fit-cover {
+      object-fit: cover;
+    }
+
+    .remove-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      border: none;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .tbl-ppsa {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .tbl-ppsa th, .tbl-ppsa td {
+      border: 1px solid #94a3b8;
+      padding: 6px 7px;
+      font-size: 12px;
+      line-height: 1.3;
+    }
+    .tbl-ppsa th {
+      background-color: #002080;
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .tbl-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      min-height: 26px;
+    }
+    .tbl-input:focus {
+      background: #eff6ff;
+      border-radius: 4px;
+    }
+
+    input[type="checkbox"], input[type="radio"] {
+      accent-color: #002080;
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ==================== CHẾ ĐỘ IN PDF: TỰ ĐỘNG DÀN VỀ KHỔ NGANG 16:9 CHUẨN (1280x720) ==================== */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 0;
+      }
+      body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .app-tab-panel {
+        display: block !important;
+      }
+      .workspace-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        display: block !important;
+      }
+      .slide-canvas {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 16px 26px !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden !important;
+      }
+      .slide-canvas:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .mobile-photo-grid {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-rows: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+      }
+      .photo-dropzone {
+        aspect-ratio: auto !important;
+        flex: 1 !important;
+        min-height: 0 !important;
+      }
+      .tbl-ppsa th, .tbl-ppsa td {
+        padding: 3px 6px !important;
+        font-size: 10.5px !important;
+      }
+      .tbl-input {
+        font-size: 10.5px !important;
+        min-height: auto !important;
+      }
+      .remove-btn, .slot-placeholder, .mobile-cam-bar {
+        display: none !important;
+      }
+      .photo-card {
+        border: 1px solid #94a3b8 !important;
+        border-radius: 5px !important;
+      }
+      input::placeholder, textarea::placeholder {
+        color: transparent !important;
+      }
+      .print-grid-2col {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 10px !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-24">
+
+  <!-- Các Input ẩn phục vụ Camera, Thư viện ảnh, Logo và JSON -->
+  <input type="file" id="logoFileInput" accept="image/*" class="hidden">
+  <input type="file" id="loadDataInput" accept=".json,application/json" class="hidden">
+  <input type="file" id="globalBatchInput" accept="image/*" multiple class="hidden">
+  <input type="file" id="pageBatchInput" accept="image/*" multiple class="hidden">
+  <input type="file" id="singleGalleryInput" accept="image/*" class="hidden">
+  <input type="file" id="singleCameraInput" accept="image/*" capture="environment" class="hidden">
+
+  <!-- ==================== HEADER TRÊN CÙNG (MOBILE APP BAR) ==================== -->
+  <header class="no-print sticky top-0 z-40 bg-[#002080] text-white shadow-md">
+    <div class="px-3 py-2 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div onclick="document.getElementById('logoFileInput').click()" title="Tap to change logo"
+          class="w-9 h-9 rounded-lg bg-white text-[#002080] flex items-center justify-center font-black italic text-sm shrink-0 cursor-pointer shadow-xs overflow-hidden">
+          <span id="headerLogoText">GF</span>
+          <img id="headerLogoImg" src="" alt="GF" class="hidden w-full h-full object-contain">
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold tracking-tight truncate">GLOBAL FURNITURE USA</div>
+          <div class="flex items-center gap-1.5 text-[10px] text-blue-200">
+            <span id="autoSaveBadge" class="inline-flex items-center gap-1 text-emerald-300 font-semibold">
+              <i class="fa-solid fa-cloud-check"></i> Auto-saved
+            </span>
+            <span>•</span>
+            <span id="photoCounterTop">0 photos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button onclick="requestResetReport()" class="bg-slate-700 active:bg-slate-600 text-white font-bold text-[11px] px-2 py-2 rounded-lg flex items-center gap-1" title="New / Clear All">
+          <i class="fa-solid fa-file-circle-plus"></i>
+          <span class="hidden md:inline">New</span>
+        </button>
+        <button onclick="saveReportData()" class="bg-amber-500 active:bg-amber-600 text-slate-950 font-bold text-[11px] px-2.5 py-2 rounded-lg flex items-center gap-1 shadow-xs" title="Save JSON">
+          <i class="fa-solid fa-floppy-disk"></i>
+          <span class="hidden sm:inline">Save</span>
+        </button>
+        <button onclick="document.getElementById('loadDataInput').click()" class="bg-teal-500 active:bg-teal-600 text-slate-950 font-bold text-[11px] px-2.5 py-2 rounded-lg flex items-center gap-1 shadow-xs" title="Load JSON">
+          <i class="fa-solid fa-folder-open"></i>
+          <span class="hidden sm:inline">Load</span>
+        </button>
+        <button onclick="exportToWord()" class="bg-sky-500 active:bg-sky-600 text-slate-950 font-bold text-[11px] px-2.5 py-2 rounded-lg flex items-center gap-1 shadow-xs">
+          <i class="fa-solid fa-file-word"></i>
+          <span>Word</span>
+        </button>
+        <button onclick="window.print()" class="bg-emerald-500 active:bg-emerald-600 text-slate-950 font-bold text-[11px] px-2.5 py-2 rounded-lg flex items-center gap-1 shadow-xs">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Thanh tiến trình nạp 200-600+ ảnh -->
+  <div id="progressOverlay" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-xs px-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 border border-slate-200">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-blue-100 text-[#002080] flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-spinner fa-spin text-lg"></i>
+        </div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900" id="progressTitle">Optimizing Photos...</h3>
+          <p class="text-[11px] text-slate-500">Compressing in chunks for smooth 600+ photo handling</p>
+        </div>
+      </div>
+      <div class="w-full bg-slate-200 rounded-full h-3 overflow-hidden mb-2">
+        <div id="progressBarFill" class="bg-[#002080] h-3 rounded-full transition-all duration-150" style="width: 0%"></div>
+      </div>
+      <div class="flex justify-between text-xs font-bold text-slate-700">
+        <span id="progressCountText">0 / 0</span>
+        <span id="progressPercentText">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toastBanner" class="no-print fixed bottom-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl border border-slate-700 whitespace-nowrap">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span id="toastMessage">Saved!</span>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/65 backdrop-blur-xs px-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5 border border-slate-200">
+      <div class="flex items-center gap-3 text-red-600 mb-2.5">
+        <div class="w-9 h-9 rounded-full bg-red-100 flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h3 class="text-base font-bold text-slate-900" id="confirmTitle">Confirm</h3>
+      </div>
+      <p class="text-xs text-slate-600 mb-5 leading-relaxed" id="confirmMessage">Are you sure?</p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">Cancel</button>
+        <button id="confirmActionBtn" class="px-4 py-2 rounded-xl text-xs font-bold bg-red-600 text-white">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+  <main id="slidesContainer" class="workspace-wrapper px-2.5 pt-3">
+
+    <!-- ==================== TAB 1: SLIDE 1 (INFO & STANDARD) ==================== -->
+    <section id="tab-info" class="app-tab-panel active">
+      <div class="slide-canvas" id="slide1">
+        <div>
+          <!-- Header thương hiệu -->
+          <div class="flex flex-wrap items-center justify-between border-b-4 border-[#002080] pb-2 gap-2">
+            <div class="flex items-center gap-2.5">
+              <div onclick="document.getElementById('logoFileInput').click()" class="h-11 px-2 rounded border border-slate-200 bg-white flex items-center justify-center cursor-pointer shrink-0">
+                <div id="defaultBrandSvg" class="flex items-center gap-2 select-none">
+                  <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+                    <path d="M84 32A40 40 0 1 0 88 56H48L36 68H18L36 50H26L46 30H83" stroke="#002080" stroke-width="11" stroke-linecap="square" stroke-linejoin="miter"/>
+                    <path d="M18 78A40 40 0 0 0 88 54" stroke="#002080" stroke-width="11"/>
+                  </svg>
+                  <div class="leading-none">
+                    <div class="text-lg font-black italic tracking-tight text-[#002080]">GLOBAL</div>
+                    <div class="text-[8px] font-extrabold tracking-[0.22em] text-[#002080]">FURNITURE USA</div>
+                  </div>
+                </div>
+                <img id="customLogoImg" src="" alt="Logo" class="hidden h-10 max-w-[140px] object-contain">
+              </div>
+              <div>
+                <div class="text-[10px] font-bold tracking-wider text-blue-800 uppercase">QUALITY ASSURANCE & CONTROL</div>
+                <h2 class="text-base sm:text-xl font-extrabold text-slate-900 leading-tight">QUALITY CONTROL INSPECTION REPORT</h2>
+                <div class="text-[11px] font-bold text-[#002080]">PRE-PRODUCTION SAMPLE AUDIT (PPSA)</div>
+              </div>
+            </div>
+            <span class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-1 rounded page-badge" data-fixed-slide="1">PAGE 1 / 12</span>
+          </div>
+
+          <!-- SECTION 1 -->
+          <div class="mt-2.5">
+            <div class="bg-[#002080] text-white text-xs font-bold px-3 py-1.5 rounded-t uppercase">
+              1. REPORT INFORMATION
+            </div>
+            <table class="tbl-ppsa">
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080] w-[34%] sm:w-[15%]">CUSTOMER:</td>
+                <td class="w-[66%] sm:w-[35%]"><input type="text" id="f_customer" value="GLOBAL FURNITURE USA" oninput="scheduleAutoSave()" class="tbl-input"></td>
+                <td class="hidden sm:table-cell bg-slate-100 font-bold text-[#002080] w-[16%]">INSPECTION DATE:</td>
+                <td class="hidden sm:table-cell w-[34%]"><input type="date" id="f_inspDate" oninput="syncDatePair('f_inspDate', this.value)" class="tbl-input"></td>
+              </tr>
+              <tr class="sm:hidden">
+                <td class="bg-slate-100 font-bold text-[#002080]">INSPECTION DATE:</td>
+                <td><input type="date" id="f_inspDate_mob" oninput="syncDatePair('f_inspDate', this.value)" class="tbl-input"></td>
+              </tr>
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080]">VENDOR / FACTORY:</td>
+                <td><input type="text" id="f_vendor" oninput="syncMeta();scheduleAutoSave()" placeholder="Vendor / Factory name..." class="tbl-input"></td>
+                <td class="hidden sm:table-cell bg-slate-100 font-bold text-[#002080]">LOCATION:</td>
+                <td class="hidden sm:table-cell"><input type="text" id="f_location" oninput="syncTextPair('f_location', this.value)" placeholder="Factory location..." class="tbl-input"></td>
+              </tr>
+              <tr class="sm:hidden">
+                <td class="bg-slate-100 font-bold text-[#002080]">LOCATION:</td>
+                <td><input type="text" id="f_location_mob" oninput="syncTextPair('f_location', this.value)" placeholder="Factory location..." class="tbl-input"></td>
+              </tr>
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080]">PO / PI# NO:</td>
+                <td><input type="text" id="f_po" oninput="syncMeta();scheduleAutoSave()" placeholder="Enter PO / PI#..." class="tbl-input"></td>
+                <td class="hidden sm:table-cell bg-slate-100 font-bold text-[#002080]">INSPECTOR:</td>
+                <td class="hidden sm:table-cell"><input type="text" id="f_inspector" value="Jack Dinh (Đinh Tấn Phú)" oninput="syncTextPair('f_inspector', this.value)" class="tbl-input"></td>
+              </tr>
+              <tr class="sm:hidden">
+                <td class="bg-slate-100 font-bold text-[#002080]">INSPECTOR:</td>
+                <td><input type="text" id="f_inspector_mob" value="Jack Dinh (Đinh Tấn Phú)" oninput="syncTextPair('f_inspector', this.value)" class="tbl-input"></td>
+              </tr>
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080]">ITEM / SKU NO:</td>
+                <td><input type="text" id="f_sku" oninput="syncMeta();scheduleAutoSave()" placeholder="Enter SKU Model..." class="tbl-input"></td>
+                <td class="hidden sm:table-cell bg-slate-100 font-bold text-[#002080]">REPORT DATE:</td>
+                <td class="hidden sm:table-cell"><input type="date" id="f_reportDate" oninput="syncDatePair('f_reportDate', this.value)" class="tbl-input"></td>
+              </tr>
+              <tr class="sm:hidden">
+                <td class="bg-slate-100 font-bold text-[#002080]">REPORT DATE:</td>
+                <td><input type="date" id="f_reportDate_mob" oninput="syncDatePair('f_reportDate', this.value)" class="tbl-input"></td>
+              </tr>
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080]">REVIEW BY:</td>
+                <td><input type="text" id="f_reviewBy" oninput="scheduleAutoSave()" placeholder="Reviewer name..." class="tbl-input"></td>
+                <td class="hidden sm:table-cell bg-slate-100 font-bold text-[#002080]">REVIEW DATE:</td>
+                <td class="hidden sm:table-cell"><input type="date" id="f_reviewDate" oninput="syncDatePair('f_reviewDate', this.value)" class="tbl-input"></td>
+              </tr>
+              <tr class="sm:hidden">
+                <td class="bg-slate-100 font-bold text-[#002080]">REVIEW DATE:</td>
+                <td><input type="date" id="f_reviewDate_mob" oninput="syncDatePair('f_reviewDate', this.value)" class="tbl-input"></td>
+              </tr>
+            </table>
+          </div>
+
+          <!-- SECTION 2 -->
+          <div class="mt-3">
+            <div class="bg-[#002080] text-white text-xs font-bold px-3 py-1.5 rounded-t uppercase">
+              2. INSPECTION STANDARD
+            </div>
+            <table class="tbl-ppsa">
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080] w-[32%] sm:w-[18%]">INSPECTION TYPE:</td>
+                <td colspan="3" class="font-semibold">
+                  <div class="flex flex-wrap gap-x-4 gap-y-1.5">
+                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="chk_type_event" onchange="scheduleAutoSave()"> <span>EVENT SAMPLE INSPECTION</span></label>
+                    <label class="inline-flex items-center gap-1.5 text-[#002080] font-bold"><input type="checkbox" id="chk_type_ppsa" checked onchange="scheduleAutoSave()"> <span>PRE-PRODUCTION SAMPLE AUDIT (PPSA)</span></label>
+                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="chk_type_psi" onchange="scheduleAutoSave()"> <span>PRE-SHIPMENT INSPECTION</span></label>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080]">DEFAULT LEVEL:</td>
+                <td colspan="3" class="font-semibold">
+                  <div class="flex flex-wrap gap-x-4 gap-y-1.5">
+                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="chk_lvl_normal" onchange="scheduleAutoSave()"> <span>ISO 2859 LEVEL II (NORMAL)</span></label>
+                    <label class="inline-flex items-center gap-1.5 text-[#002080] font-bold"><input type="checkbox" id="chk_lvl_fixed" checked onchange="scheduleAutoSave()"> <span>FIXED SAMPLE</span></label>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="bg-slate-100 font-bold text-[#002080]">AQL RESULT & SPEC:</td>
+                <td colspan="3" class="font-bold">
+                  <div class="flex flex-wrap gap-x-4 gap-y-1.5">
+                    <label class="inline-flex items-center gap-1.5 text-amber-700"><input type="checkbox" id="chk_aql_minor" checked onchange="scheduleAutoSave()"> <span>MINOR</span></label>
+                    <label class="inline-flex items-center gap-1.5 text-orange-700"><input type="checkbox" id="chk_aql_major" onchange="scheduleAutoSave()"> <span>MAJOR</span></label>
+                    <label class="inline-flex items-center gap-1.5 text-red-700"><input type="checkbox" id="chk_aql_critical" onchange="scheduleAutoSave()"> <span>CRITICAL</span></label>
+                    <label class="inline-flex items-center gap-1.5 text-[#002080]"><input type="checkbox" id="chk_spec_global" checked onchange="scheduleAutoSave()"> <span>GLOBAL'S SPECIFICATION</span></label>
+                    <label class="inline-flex items-center gap-1.5"><input type="checkbox" id="chk_spec_customer" onchange="scheduleAutoSave()"> <span>APPOINTED BY CUSTOMER</span></label>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="4" class="bg-slate-50 text-[10px] leading-snug text-slate-700">
+                  <div><strong class="text-amber-800">Minor Defect:</strong> Not likely to reduce materially the usability of the unit of product for its intended purpose.</div>
+                  <div><strong class="text-orange-800">Major Defect:</strong> Likely to result in failure or reduce materially the usability of the unit of product.</div>
+                  <div><strong class="text-red-800">Critical Defect:</strong> Likely to result in hazardous/unsafe use or prevents functioning of the product.</div>
+                </td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-slate-300 pt-2 mt-2 text-[10px] text-slate-500">
+          <span><strong>GLOBAL FURNITURE USA</strong> — PPSA Report</span>
+          <span class="meta-sync-text font-semibold text-slate-600">Date: --- | SKU: --- | PO: ---</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SLIDE 2 (SEC 4 RESULT & SEC 7 APPEARANCE) ==================== -->
+    <section id="tab-result" class="app-tab-panel">
+      <div class="slide-canvas" id="slide2">
+        <div>
+          <div class="flex items-center justify-between border-b-2 border-[#002080] pb-1.5 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#002080] text-white text-[11px] font-bold px-2 py-0.5 rounded">SEC 4 & 7</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">RESULT SUMMARY & APPEARANCE</h3>
+            </div>
+            <span class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-0.5 rounded page-badge" data-fixed-slide="2">PAGE 2 / 12</span>
+          </div>
+
+          <div class="bg-[#002080] text-white text-xs font-bold px-3 py-1.5 rounded-t uppercase">
+            4. INSPECTION RESULT
+          </div>
+          <div class="overflow-x-auto">
+            <table class="tbl-ppsa">
+              <thead>
+                <tr>
+                  <th class="w-[28%] text-left">CATEGORY</th>
+                  <th class="w-[38%] text-left">RESULT</th>
+                  <th class="w-[34%] text-left">COMMENT</th>
+                </tr>
+              </thead>
+              <tbody id="sec4Body"></tbody>
+            </table>
+          </div>
+
+          <!-- OVERALL CONCLUSION -->
+          <div class="mt-2.5 border-2 border-[#002080] rounded-lg bg-blue-50/60 p-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="text-xs font-extrabold text-[#002080]">OVERALL CONCLUSION:</span>
+              <label class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700">
+                <input type="radio" name="overallConclusion" value="CONFORM" checked onchange="scheduleAutoSave()"> CONFORM
+              </label>
+              <label class="inline-flex items-center gap-1 text-xs font-extrabold text-amber-700">
+                <input type="radio" name="overallConclusion" value="NOT CONFORM" onchange="scheduleAutoSave()"> NOT CONFORM
+              </label>
+              <label class="inline-flex items-center gap-1 text-xs font-extrabold text-red-700">
+                <input type="radio" name="overallConclusion" value="REJECT" onchange="scheduleAutoSave()"> REJECT
+              </label>
+            </div>
+            <div class="flex items-center gap-2 w-full sm:w-auto flex-1 max-w-md">
+              <span class="text-xs font-bold text-slate-700 shrink-0">REFER TO FINDING POINTS:</span>
+              <input type="text" id="f_referPoints" oninput="scheduleAutoSave()" placeholder="e.g. #1, #4, #12..." class="tbl-input border-b border-slate-400 px-1">
+            </div>
+          </div>
+
+          <!-- SECTION 7 -->
+          <div class="mt-3 bg-[#002080] text-white text-xs font-bold px-3 py-1.5 rounded-t uppercase flex flex-wrap items-center justify-between gap-1">
+            <span>7. PRODUCT APPEARANCE / STYLE & COLOR</span>
+            <div class="flex items-center gap-2 text-[11px]">
+              <label class="inline-flex items-center gap-1"><input type="radio" name="sec7Result" value="CONFORM" checked onchange="scheduleAutoSave()"> CONFORM</label>
+              <label class="inline-flex items-center gap-1"><input type="radio" name="sec7Result" value="NOT CONFORM" onchange="scheduleAutoSave()"> NOT CONFORM</label>
+              <label class="inline-flex items-center gap-1"><input type="radio" name="sec7Result" value="REJECT" onchange="scheduleAutoSave()"> REJECT</label>
+            </div>
+          </div>
+          <table class="tbl-ppsa">
+            <tr>
+              <td class="w-[30%] font-bold bg-slate-100 text-[#002080]">7.1 PO / ORDER:</td>
+              <td>
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" id="s7_1_complied" checked onchange="scheduleAutoSave()"> Complied</label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" id="s7_1_nopo" onchange="scheduleAutoSave()"> No PO</label>
+                  <label class="inline-flex items-center gap-1 text-red-700 font-bold"><input type="checkbox" id="s7_1_disc" onchange="scheduleAutoSave()"> Discrepancy</label>
+                  <input type="text" id="s7_1_remark" oninput="scheduleAutoSave()" placeholder="Remark..." class="tbl-input border-b border-slate-300 flex-1 min-w-[120px]">
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-bold bg-slate-100 text-[#002080]">7.2 SPEC / SAMPLE:</td>
+              <td>
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" id="s7_2_complied" checked onchange="scheduleAutoSave()"> Consisted</label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" id="s7_2_nospec" onchange="scheduleAutoSave()"> No Spec</label>
+                  <label class="inline-flex items-center gap-1 text-red-700 font-bold"><input type="checkbox" id="s7_2_disc" onchange="scheduleAutoSave()"> Discrepancy</label>
+                  <input type="text" id="s7_2_remark" oninput="scheduleAutoSave()" placeholder="Remark..." class="tbl-input border-b border-slate-300 flex-1 min-w-[120px]">
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td class="font-bold bg-slate-100 text-[#002080]">7.3 INSTRUCTION MANUAL:</td>
+              <td>
+                <div class="flex flex-wrap items-center gap-3">
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" id="s7_3_complied" checked onchange="scheduleAutoSave()"> Adopted</label>
+                  <label class="inline-flex items-center gap-1"><input type="checkbox" id="s7_3_noman" onchange="scheduleAutoSave()"> Not Included</label>
+                  <label class="inline-flex items-center gap-1 text-red-700 font-bold"><input type="checkbox" id="s7_3_disc" onchange="scheduleAutoSave()"> Discrepancy</label>
+                  <input type="text" id="s7_3_remark" oninput="scheduleAutoSave()" placeholder="Remark..." class="tbl-input border-b border-slate-300 flex-1 min-w-[120px]">
+                </div>
+              </td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="text-[9.5px] leading-tight text-slate-500 border-t border-slate-300 pt-1.5 mt-2">
+          This reflects our findings at the time and place in inspection. This report does not relieve the vendors from their contractual obligations nor prejudice Global's right for compensation for any defects.
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SLIDE 3 (SEC 8A) & SLIDE 4+ (SEC 8B SKU DIM & WEIGHT) ==================== -->
+    <section id="tab-meas" class="app-tab-panel">
+      <!-- SLIDE 3: SEC 8A -->
+      <div class="slide-canvas" id="slide3">
+        <div>
+          <div class="flex items-center justify-between border-b-2 border-[#002080] pb-1.5 mb-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-[#002080] text-white text-[11px] font-bold px-2 py-0.5 rounded">SEC 8A</span>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">DATA MEASUREMENT CHECKLIST</h3>
+            </div>
+            <span class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-0.5 rounded page-badge" data-fixed-slide="3">PAGE 3 / 12</span>
+          </div>
+
+          <div class="bg-[#002080] text-white text-xs font-bold px-3 py-1.5 rounded-t uppercase flex flex-wrap justify-between items-center gap-1">
+            <span>8. MEASUREMENT CHECKLIST</span>
+            <div class="flex items-center gap-2 text-[11px]">
+              <label class="inline-flex items-center gap-1"><input type="radio" name="sec8aResult" value="CONFORM" checked onchange="scheduleAutoSave()"> CONFORM</label>
+              <label class="inline-flex items-center gap-1"><input type="radio" name="sec8aResult" value="NOT CONFORM" onchange="scheduleAutoSave()"> NOT CONFORM</label>
+              <label class="inline-flex items-center gap-1"><input type="radio" name="sec8aResult" value="REJECT" onchange="scheduleAutoSave()"> REJECT</label>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="tbl-ppsa">
+              <thead>
+                <tr>
+                  <th class="w-[8%]">CHK</th>
+                  <th class="w-[34%] text-left">INSPECTION ITEM</th>
+                  <th class="w-[14%]">SIZE</th>
+                  <th class="w-[24%] text-left">RESULT</th>
+                  <th class="w-[20%] text-left">NOTE</th>
+                </tr>
+              </thead>
+              <tbody id="sec8aBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-slate-300 pt-1.5 mt-2 text-[10px] text-slate-500">
+          <span><strong>GLOBAL FURNITURE USA</strong> — Section 8A Checklist</span>
+          <span class="meta-sync-text font-semibold text-slate-600">Date: --- | SKU: --- | PO: ---</span>
+        </div>
+      </div>
+
+      <!-- CÁC SLIDE BẢNG SKU DIMENSION & WEIGHT -->
+      <div id="measurementSlidesWrapper"></div>
+    </section>
+
+    <!-- ==================== TAB 4: SLIDE 5+ (PHOTO REPORT 200-600+ PHOTOS) ==================== -->
+    <section id="tab-photos" class="app-tab-panel">
+      <!-- Thanh công cụ quản lý ảnh & nén 600+ ảnh trên Mobile -->
+      <div class="no-print max-w-[960px] mx-auto mb-3 bg-white rounded-xl p-3 shadow-xs border border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="document.getElementById('globalBatchInput').click()"
+            class="bg-blue-600 active:bg-blue-700 text-white font-bold text-xs px-3 py-2 rounded-lg flex items-center gap-1.5 shadow-xs">
+            <i class="fa-solid fa-images"></i>
+            <span>Batch Upload All (200-600+)</span>
+          </button>
+
+          <select id="photoCompressPreset" onchange="updateCompressPresetLabel()"
+            class="bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold px-2.5 py-2 rounded-lg">
+            <option value="bulk600" selected>Bulk 600+ Mode: 960px (65%)</option>
+            <option value="balanced">Balanced: 1300px (78%)</option>
+            <option value="sharp">High Detail: 1600px (85%)</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="toggleImageFit()" class="bg-slate-100 text-slate-700 border border-slate-300 text-xs font-bold px-2.5 py-2 rounded-lg">
+            <i class="fa-solid fa-expand mr-1"></i><span id="fitToggleText">Contain</span>
+          </button>
+          <button onclick="requestClearAllPhotos()" class="bg-red-50 text-red-700 border border-red-200 text-xs font-bold px-2.5 py-2 rounded-lg">
+            <i class="fa-solid fa-trash-can mr-1"></i>Clear Photos
+          </button>
+        </div>
+      </div>
+
+      <!-- Danh sách các Slide ảnh -->
+      <div id="photoSlidesWrapper"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== BOTTOM NAVIGATION BAR (4 TAB LỚN DỄ BẤM MỘT TAY) ==================== -->
+  <nav class="no-print fixed bottom-0 left-0 right-0 z-40 bg-slate-900 border-t border-slate-700 px-1.5 py-1.5 flex items-center justify-around shadow-2xl">
+    <button onclick="switchTab('tab-info')" id="btn-tab-info"
+      class="tab-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 bg-[#002080] text-white transition">
+      <i class="fa-solid fa-clipboard-list text-sm"></i>
+      <span class="text-[11px] font-extrabold leading-tight">1-2. Info & Std</span>
+    </button>
+    <button onclick="switchTab('tab-result')" id="btn-tab-result"
+      class="tab-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 transition">
+      <i class="fa-solid fa-check-double text-sm"></i>
+      <span class="text-[11px] font-extrabold leading-tight">4 & 7. Result</span>
+    </button>
+    <button onclick="switchTab('tab-meas')" id="btn-tab-meas"
+      class="tab-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 transition">
+      <i class="fa-solid fa-ruler-combined text-sm"></i>
+      <span class="text-[11px] font-extrabold leading-tight">8. Dim & Wt</span>
+    </button>
+    <button onclick="switchTab('tab-photos')" id="btn-tab-photos"
+      class="tab-btn flex-1 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-slate-300 transition">
+      <i class="fa-solid fa-camera text-sm"></i>
+      <span class="text-[11px] font-extrabold leading-tight">Photos (200-600+)</span>
+    </button>
+  </nav>
+
+  <script>
+    const SLOTS_PER_PAGE = 8;
+    const MEAS_ROWS_PER_SLIDE = 9;
+    let companyLogoUrl = null;
+    let isCoverFit = false;
+    let targetPageIndexForBatch = null;
+    let targetSlotLocation = null;
+
+    // ==================== INDEXEDDB AUTO-SAVE CHO 200-600+ ẢNH TRÊN ĐIỆN THOẠI ====================
+    const DB_NAME = 'PPSA_MOBILE_DB_V2';
+    const STORE_NAME = 'reportState';
+    let autoSaveTimer = null;
+
+    function openAppDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveToIndexedDB(payload) {
+      try {
+        const db = await openAppDB();
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(payload, 'current_ppsa_draft');
+        return new Promise((resolve) => {
+          tx.oncomplete = () => {
+            const badge = document.getElementById('autoSaveBadge');
+            if (badge) badge.innerHTML = '<i class="fa-solid fa-cloud-check"></i> Auto-saved';
+            resolve(true);
+          };
+          tx.onerror = () => resolve(false);
+        });
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function loadFromIndexedDB() {
+      try {
+        const db = await openAppDB();
+        const tx = db.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get('current_ppsa_draft');
+        return new Promise((resolve) => {
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => resolve(null);
+        });
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function scheduleAutoSave() {
+      const badge = document.getElementById('autoSaveBadge');
+      if (badge) badge.innerHTML = '<i class="fa-solid fa-rotate fa-spin"></i> Saving...';
+      clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        saveToIndexedDB(buildReportPayload());
+      }, 600);
+    }
+
+    // ==================== CHUYỂN TAB TRÊN MOBILE ====================
+    function switchTab(tabId) {
+      document.querySelectorAll('.app-tab-panel').forEach(el => el.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-[#002080]', 'text-white');
+        btn.classList.add('text-slate-300');
+      });
+      const activeBtn = document.getElementById('btn-' + tabId);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-[#002080]', 'text-white');
+        activeBtn.classList.remove('text-slate-300');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== DỮ LIỆU MẶC ĐỊNH ====================
+    const sec4Categories = [
+      'QUANTITY',
+      'SHIPPING MARK',
+      'PACKAGING',
+      'ASSEMBLY / CONSTRUCTION',
+      'APPEARANCE / STYLE / COLOR',
+      'FUNCTIONALITY',
+      'DATA MEASUREMENT'
+    ];
+    let sec4Data = sec4Categories.map(cat => ({ category: cat, result: 'CONFORM', comment: '' }));
+
+    const sec8aItems = [
+      { name: 'ASSEMBLY CHECK', size: '50 NOS' },
+      { name: 'FUNCTION CHECK', size: '50 NOS' },
+      { name: 'PRODUCT APPEARANCE CHECK', size: '2 GROUPS' },
+      { name: 'PRODUCT COLOR CHECK', size: '2 GROUPS' },
+      { name: 'PRODUCT MEASUREMENT', size: '2 GROUPS' },
+      { name: 'CBM / LOADING CHECK', size: '2 GROUPS' },
+      { name: 'SMELL CHECK', size: '2 GROUPS' },
+      { name: 'STABILITY CHECK', size: '2 GROUPS' },
+      { name: 'TIP-OVER CHECK', size: '2 GROUPS' },
+      { name: 'MOISTURE CONTENT TEST', size: '2 GROUPS' },
+      { name: 'BARCODE / SERIAL NO CHECK', size: '2 GROUPS' },
+      { name: 'DIMENSION OF CARTON CHECK', size: '2 GROUPS' },
+      { name: 'WEIGHT OF CARTON CHECK', size: '2 GROUPS' }
+    ];
+    let sec8aData = sec8aItems.map(it => ({
+      checked: true,
+      name: it.name,
+      size: it.size,
+      result: 'CONFORM',
+      note: ''
+    }));
+
+    let measRows = Array.from({ length: 4 }, () => ({
+      sku: '',
+      prodSpec: '', prodAct: '',
+      packSpec: '', packAct: '', cuft: '',
+      kgSpecGw: '', kgSpecNw: '', kgActGw: '', kgActNw: '',
+      lbsSpecGw: '', lbsSpecNw: '', lbsActGw: '', lbsActNw: ''
+    }));
+
+    let sec8bResults = {
+      dimProd: 'CONFORM',
+      dimPack: 'CONFORM',
+      wtKg: 'CONFORM',
+      wtLbs: 'CONFORM'
+    };
+
+    const defaultSections = [
+      '3. INSPECTION FINDING / 检验发现问题',
+      '5. QUANTITY STATUS FINDING / 数量状态检查',
+      '6. DEFECTS / 不良缺陷明细',
+      '7. PRODUCT APPEARANCE / STYLE & COLOR / 外观款式及颜色',
+      '9. PACKING METHOD / 包装方式',
+      '10. SHIPPING MARK, ASSEMBLY, HARDWARE / 唛头、组装及五金',
+      '11. DROP TEST / 跌落测试',
+      '12. INHOUSE TEST / 厂内测试'
+    ];
+
+    function createEmptyPage(sectionTitle) {
+      return {
+        title: sectionTitle,
+        slots: Array.from({ length: SLOTS_PER_PAGE }, () => ({
+          imgUrl: null,
+          defectNote: ''
+        }))
+      };
+    }
+
+    let photoPages = defaultSections.map(title => createEmptyPage(title));
+
+    function setInitialDates() {
+      const todayStr = new Date().toISOString().slice(0, 10);
+      ['f_inspDate', 'f_inspDate_mob', 'f_reportDate', 'f_reportDate_mob', 'f_reviewDate', 'f_reviewDate_mob'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = todayStr;
+      });
+    }
+
+    function syncDatePair(baseId, val) {
+      const d = document.getElementById(baseId);
+      const m = document.getElementById(baseId + '_mob');
+      if (d) d.value = val;
+      if (m) m.value = val;
+      if (baseId === 'f_inspDate') syncMeta();
+      scheduleAutoSave();
+    }
+
+    function syncTextPair(baseId, val) {
+      const d = document.getElementById(baseId);
+      const m = document.getElementById(baseId + '_mob');
+      if (d) d.value = val;
+      if (m) m.value = val;
+      scheduleAutoSave();
+    }
+
+    function showToast(msg) {
+      const b = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = msg;
+      b.classList.remove('hidden');
+      b.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        b.classList.add('hidden');
+        b.classList.remove('flex');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function getMeasSlideCount() {
+      return Math.max(1, Math.ceil(measRows.length / MEAS_ROWS_PER_SLIDE));
+    }
+
+    function getTotalSlideCount() {
+      return 3 + getMeasSlideCount() + photoPages.length;
+    }
+
+    // ==================== RENDER SEC 4 & SEC 8A ====================
+    function renderSec4Table() {
+      const tbody = document.getElementById('sec4Body');
+      tbody.innerHTML = '';
+      sec4Data.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="font-bold text-slate-800 bg-slate-50">${row.category}</td>
+          <td class="font-semibold">
+            <div class="flex flex-wrap gap-x-2.5 gap-y-1">
+              <label class="inline-flex items-center gap-1 text-emerald-700">
+                <input type="radio" name="sec4_res_${idx}" value="CONFORM" ${row.result === 'CONFORM' ? 'checked' : ''} onchange="sec4Data[${idx}].result='CONFORM';scheduleAutoSave()"> CONFORM
+              </label>
+              <label class="inline-flex items-center gap-1 text-amber-700">
+                <input type="radio" name="sec4_res_${idx}" value="NOT CONFORM" ${row.result === 'NOT CONFORM' ? 'checked' : ''} onchange="sec4Data[${idx}].result='NOT CONFORM';scheduleAutoSave()"> NOT CONFORM
+              </label>
+              <label class="inline-flex items-center gap-1 text-red-700">
+                <input type="radio" name="sec4_res_${idx}" value="REJECT" ${row.result === 'REJECT' ? 'checked' : ''} onchange="sec4Data[${idx}].result='REJECT';scheduleAutoSave()"> REJECT
+              </label>
+            </div>
+          </td>
+          <td>
+            <input type="text" value="${escapeHtml(row.comment)}" oninput="sec4Data[${idx}].comment=this.value;scheduleAutoSave()" placeholder="Comment..." class="tbl-input">
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function renderSec8aTable() {
+      const tbody = document.getElementById('sec8aBody');
+      tbody.innerHTML = '';
+      sec8aData.forEach((row, idx) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="text-center bg-slate-50">
+            <input type="checkbox" ${row.checked ? 'checked' : ''} onchange="sec8aData[${idx}].checked=this.checked;scheduleAutoSave()">
+          </td>
+          <td class="font-bold text-slate-800">${row.name}</td>
+          <td class="text-center font-semibold text-slate-600 bg-slate-50">
+            <input type="text" value="${escapeHtml(row.size)}" oninput="sec8aData[${idx}].size=this.value;scheduleAutoSave()" class="tbl-input text-center">
+          </td>
+          <td class="font-semibold">
+            <div class="flex flex-wrap gap-x-2 gap-y-1">
+              <label class="inline-flex items-center gap-1 text-emerald-700">
+                <input type="radio" name="sec8a_res_${idx}" value="CONFORM" ${row.result === 'CONFORM' ? 'checked' : ''} onchange="sec8aData[${idx}].result='CONFORM';scheduleAutoSave()"> CONFORM
+              </label>
+              <label class="inline-flex items-center gap-1 text-amber-700">
+                <input type="radio" name="sec8a_res_${idx}" value="NOT CONFORM" ${row.result === 'NOT CONFORM' ? 'checked' : ''} onchange="sec8aData[${idx}].result='NOT CONFORM';scheduleAutoSave()"> NOT CONFORM
+              </label>
+              <label class="inline-flex items-center gap-1 text-red-700">
+                <input type="radio" name="sec8a_res_${idx}" value="REJECT" ${row.result === 'REJECT' ? 'checked' : ''} onchange="sec8aData[${idx}].result='REJECT';scheduleAutoSave()"> REJECT
+              </label>
+            </div>
+          </td>
+          <td>
+            <input type="text" value="${escapeHtml(row.note)}" oninput="sec8aData[${idx}].note=this.value;scheduleAutoSave()" placeholder="Note / %..." class="tbl-input">
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ==================== RENDER BẢNG SEC 8B (THÊM / BỚT DÒNG SKU LINH HOẠT & TỰ ĐỔI KG->LBS) ====================
+    function syncMeasSku(idx, val) {
+      measRows[idx].sku = val;
+      document.querySelectorAll(`.meas-sku-${idx}`).forEach(el => {
+        if (el.value !== val) el.value = val;
+      });
+      scheduleAutoSave();
+    }
+
+    function updateKgField(idx, field, val) {
+      measRows[idx][field] = val;
+      const num = parseFloat(val);
+      if (!isNaN(num)) {
+        const lbs = (num * 2.20462).toFixed(2);
+        const map = { kgSpecGw: 'lbsSpecGw', kgSpecNw: 'lbsSpecNw', kgActGw: 'lbsActGw', kgActNw: 'lbsActNw' };
+        const targetField = map[field];
+        measRows[idx][targetField] = lbs;
+        const targetEl = document.getElementById(`meas_${targetField}_${idx}`);
+        if (targetEl) targetEl.value = lbs;
+      }
+      scheduleAutoSave();
+    }
+
+    function setSec8bResult(key, val) {
+      sec8bResults[key] = val;
+      renderMeasurementSlides();
+      scheduleAutoSave();
+    }
+
+    function addMeasurementRow() {
+      measRows.push({
+        sku: '', prodSpec: '', prodAct: '', packSpec: '', packAct: '', cuft: '',
+        kgSpecGw: '', kgSpecNw: '', kgActGw: '', kgActNw: '',
+        lbsSpecGw: '', lbsSpecNw: '', lbsActGw: '', lbsActNw: ''
+      });
+      renderMeasurementSlides();
+      renderAllPhotoPages();
+      scheduleAutoSave();
+      showToast(`Added SKU Row #${measRows.length}`);
+    }
+
+    function removeMeasurementRow(idx) {
+      if (measRows.length <= 1) {
+        showToast('At least 1 SKU row must remain.');
+        return;
+      }
+      measRows.splice(idx, 1);
+      renderMeasurementSlides();
+      renderAllPhotoPages();
+      scheduleAutoSave();
+      showToast('Removed SKU row.');
+    }
+
+    function renderMeasurementSlides() {
+      const wrapper = document.getElementById('measurementSlidesWrapper');
+      wrapper.innerHTML = '';
+
+      const measSlideCount = getMeasSlideCount();
+      const totalSlides = getTotalSlideCount();
+      const metaText = getMetaSummaryText();
+
+      for (let mPage = 0; mPage < measSlideCount; mPage++) {
+        const startIdx = mPage * MEAS_ROWS_PER_SLIDE;
+        const endIdx = Math.min(startIdx + MEAS_ROWS_PER_SLIDE, measRows.length);
+        const sliceRows = measRows.slice(startIdx, endIdx);
+        const slideNum = 4 + mPage;
+
+        let prodRowsHtml = '';
+        let packRowsHtml = '';
+        let kgRowsHtml = '';
+        let lbsRowsHtml = '';
+
+        sliceRows.forEach((r, localIdx) => {
+          const idx = startIdx + localIdx;
+          const delBtn = measRows.length > 1
+            ? `<button onclick="removeMeasurementRow(${idx})" class="no-print text-red-600 font-extrabold px-1.5 py-0.5 bg-red-50 rounded shrink-0" title="Remove SKU #${idx + 1}">&times;</button>`
+            : '';
+
+          prodRowsHtml += `
+            <tr>
+              <td class="bg-slate-50">
+                <div class="flex items-center gap-1">
+                  ${delBtn}
+                  <input type="text" value="${escapeHtml(r.sku)}" oninput="syncMeasSku(${idx}, this.value)" placeholder="SKU #${idx + 1}" class="tbl-input meas-sku-${idx}">
+                </div>
+              </td>
+              <td><input type="text" value="${escapeHtml(r.prodSpec)}" oninput="measRows[${idx}].prodSpec=this.value;scheduleAutoSave()" placeholder="L x W x H" class="tbl-input text-center"></td>
+              <td><input type="text" value="${escapeHtml(r.prodAct)}" oninput="measRows[${idx}].prodAct=this.value;scheduleAutoSave()" placeholder="L x W x H" class="tbl-input text-center"></td>
+            </tr>
+          `;
+
+          packRowsHtml += `
+            <tr>
+              <td class="bg-slate-50"><input type="text" value="${escapeHtml(r.sku)}" oninput="syncMeasSku(${idx}, this.value)" placeholder="SKU #${idx + 1}" class="tbl-input meas-sku-${idx}"></td>
+              <td><input type="text" value="${escapeHtml(r.packSpec)}" oninput="measRows[${idx}].packSpec=this.value;scheduleAutoSave()" placeholder="L x W x H" class="tbl-input text-center"></td>
+              <td><input type="text" value="${escapeHtml(r.packAct)}" oninput="measRows[${idx}].packAct=this.value;scheduleAutoSave()" placeholder="L x W x H" class="tbl-input text-center"></td>
+              <td><input type="text" value="${escapeHtml(r.cuft)}" oninput="measRows[${idx}].cuft=this.value;scheduleAutoSave()" placeholder="0.0 / 0.0" class="tbl-input text-center"></td>
+            </tr>
+          `;
+
+          kgRowsHtml += `
+            <tr>
+              <td class="bg-slate-50"><input type="text" value="${escapeHtml(r.sku)}" oninput="syncMeasSku(${idx}, this.value)" placeholder="SKU #${idx + 1}" class="tbl-input meas-sku-${idx}"></td>
+              <td><input type="text" inputmode="decimal" value="${escapeHtml(r.kgSpecGw)}" oninput="updateKgField(${idx},'kgSpecGw',this.value)" placeholder="0.0" class="tbl-input text-center"></td>
+              <td><input type="text" inputmode="decimal" value="${escapeHtml(r.kgSpecNw)}" oninput="updateKgField(${idx},'kgSpecNw',this.value)" placeholder="0.0" class="tbl-input text-center"></td>
+              <td><input type="text" inputmode="decimal" value="${escapeHtml(r.kgActGw)}" oninput="updateKgField(${idx},'kgActGw',this.value)" placeholder="0.0" class="tbl-input text-center"></td>
+              <td><input type="text" inputmode="decimal" value="${escapeHtml(r.kgActNw)}" oninput="updateKgField(${idx},'kgActNw',this.value)" placeholder="0.0" class="tbl-input text-center"></td>
+            </tr>
+          `;
+
+          lbsRowsHtml += `
+            <tr>
+              <td class="bg-slate-50"><input type="text" value="${escapeHtml(r.sku)}" oninput="syncMeasSku(${idx}, this.value)" placeholder="SKU #${idx + 1}" class="tbl-input meas-sku-${idx}"></td>
+              <td><input type="text" inputmode="decimal" id="meas_lbsSpecGw_${idx}" value="${escapeHtml(r.lbsSpecGw)}" oninput="measRows[${idx}].lbsSpecGw=this.value;scheduleAutoSave()" placeholder="0.0" class="tbl-input text-center"></td>
+              <td><input type="text" inputmode="decimal" id="meas_lbsSpecNw_${idx}" value="${escapeHtml(r.lbsSpecNw)}" oninput="measRows[${idx}].lbsSpecNw=this.value;scheduleAutoSave()" placeholder="0.0" class="tbl-input text-center"></td>
+              <td><input type="text" inputmode="decimal" id="meas_lbsActGw_${idx}" value="${escapeHtml(r.lbsActGw)}" oninput="measRows[${idx}].lbsActGw=this.value;scheduleAutoSave()" placeholder="0.0" class="tbl-input text-center"></td>
+              <td><input type="text" inputmode="decimal" id="meas_lbsActNw_${idx}" value="${escapeHtml(r.lbsActNw)}" oninput="measRows[${idx}].lbsActNw=this.value;scheduleAutoSave()" placeholder="0.0" class="tbl-input text-center"></td>
+            </tr>
+          `;
+        });
+
+        const slideEl = document.createElement('div');
+        slideEl.className = 'slide-canvas';
+        slideEl.innerHTML = `
+          <div>
+            <div class="flex flex-wrap items-center justify-between border-b-2 border-[#002080] pb-1.5 mb-2 gap-1.5">
+              <div class="flex items-center gap-2">
+                <span class="bg-[#002080] text-white text-[11px] font-bold px-2 py-0.5 rounded">SEC 8B${measSlideCount > 1 ? ` (${mPage + 1}/${measSlideCount})` : ''}</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">DIMENSION & WEIGHT (${measRows.length} SKUs)</h3>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="addMeasurementRow()" class="no-print bg-blue-100 active:bg-blue-200 text-[#002080] text-xs font-extrabold px-2.5 py-1 rounded-lg">
+                  + Add SKU Row
+                </button>
+                <span class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-0.5 rounded">PAGE ${slideNum} / ${totalSlides}</span>
+              </div>
+            </div>
+
+            <div class="print-grid-2col space-y-3">
+              <div>
+                <div class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-1 rounded-t flex flex-wrap justify-between items-center gap-1">
+                  <span>PRODUCT DIMENSION L × W × H (")</span>
+                  <span class="text-[10px] font-normal">
+                    <label class="mr-1.5"><input type="radio" name="dimProdRes_${mPage}" ${sec8bResults.dimProd==='CONFORM'?'checked':''} onchange="setSec8bResult('dimProd','CONFORM')"> CONFORM</label>
+                    <label class="mr-1.5"><input type="radio" name="dimProdRes_${mPage}" ${sec8bResults.dimProd==='NOT CONFORM'?'checked':''} onchange="setSec8bResult('dimProd','NOT CONFORM')"> NOT CONFORM</label>
+                    <label><input type="radio" name="dimProdRes_${mPage}" ${sec8bResults.dimProd==='REJECT'?'checked':''} onchange="setSec8bResult('dimProd','REJECT')"> REJECT</label>
+                  </span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="tbl-ppsa">
+                    <thead>
+                      <tr>
+                        <th class="w-[30%]">GLOBAL SKU</th>
+                        <th class="w-[35%]">SPEC (")</th>
+                        <th class="w-[35%]">ACTUAL (")</th>
+                      </tr>
+                    </thead>
+                    <tbody>${prodRowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <div class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-1 rounded-t flex flex-wrap justify-between items-center gap-1">
+                  <span>PACKING DIMENSION L × W × H (") & CUFT</span>
+                  <span class="text-[10px] font-normal">
+                    <label class="mr-1.5"><input type="radio" name="dimPackRes_${mPage}" ${sec8bResults.dimPack==='CONFORM'?'checked':''} onchange="setSec8bResult('dimPack','CONFORM')"> CONFORM</label>
+                    <label class="mr-1.5"><input type="radio" name="dimPackRes_${mPage}" ${sec8bResults.dimPack==='NOT CONFORM'?'checked':''} onchange="setSec8bResult('dimPack','NOT CONFORM')"> NOT CONFORM</label>
+                    <label><input type="radio" name="dimPackRes_${mPage}" ${sec8bResults.dimPack==='REJECT'?'checked':''} onchange="setSec8bResult('dimPack','REJECT')"> REJECT</label>
+                  </span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="tbl-ppsa">
+                    <thead>
+                      <tr>
+                        <th class="w-[26%]">GLOBAL SKU</th>
+                        <th class="w-[27%]">SPEC (")</th>
+                        <th class="w-[27%]">ACTUAL (")</th>
+                        <th class="w-[20%]">CUFT</th>
+                      </tr>
+                    </thead>
+                    <tbody>${packRowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="print-grid-2col space-y-3 mt-3">
+              <div>
+                <div class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-1 rounded-t flex flex-wrap justify-between items-center gap-1">
+                  <span>WEIGHT &lt;KG&gt; (AUTO → LBS)</span>
+                  <span class="text-[10px] font-normal">
+                    <label class="mr-1.5"><input type="radio" name="wtKgRes_${mPage}" ${sec8bResults.wtKg==='CONFORM'?'checked':''} onchange="setSec8bResult('wtKg','CONFORM')"> CONFORM</label>
+                    <label class="mr-1.5"><input type="radio" name="wtKgRes_${mPage}" ${sec8bResults.wtKg==='NOT CONFORM'?'checked':''} onchange="setSec8bResult('wtKg','NOT CONFORM')"> NOT CONFORM</label>
+                    <label><input type="radio" name="wtKgRes_${mPage}" ${sec8bResults.wtKg==='REJECT'?'checked':''} onchange="setSec8bResult('wtKg','REJECT')"> REJECT</label>
+                  </span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="tbl-ppsa">
+                    <thead>
+                      <tr>
+                        <th rowspan="2" class="w-[28%]">GLOBAL SKU</th>
+                        <th colspan="2">SPEC (KG)</th>
+                        <th colspan="2">ACTUAL (KG)</th>
+                      </tr>
+                      <tr>
+                        <th>GW</th>
+                        <th>NW</th>
+                        <th>GW</th>
+                        <th>NW</th>
+                      </tr>
+                    </thead>
+                    <tbody>${kgRowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div>
+                <div class="bg-[#002080] text-white text-[11px] font-bold px-2.5 py-1 rounded-t flex flex-wrap justify-between items-center gap-1">
+                  <span>WEIGHT &lt;LBS&gt; (GW / NW)</span>
+                  <span class="text-[10px] font-normal">
+                    <label class="mr-1.5"><input type="radio" name="wtLbsRes_${mPage}" ${sec8bResults.wtLbs==='CONFORM'?'checked':''} onchange="setSec8bResult('wtLbs','CONFORM')"> CONFORM</label>
+                    <label class="mr-1.5"><input type="radio" name="wtLbsRes_${mPage}" ${sec8bResults.wtLbs==='NOT CONFORM'?'checked':''} onchange="setSec8bResult('wtLbs','NOT CONFORM')"> NOT CONFORM</label>
+                    <label><input type="radio" name="wtLbsRes_${mPage}" ${sec8bResults.wtLbs==='REJECT'?'checked':''} onchange="setSec8bResult('wtLbs','REJECT')"> REJECT</label>
+                  </span>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="tbl-ppsa">
+                    <thead>
+                      <tr>
+                        <th rowspan="2" class="w-[28%]">GLOBAL SKU</th>
+                        <th colspan="2">SPEC (LBS)</th>
+                        <th colspan="2">ACTUAL (LBS)</th>
+                      </tr>
+                      <tr>
+                        <th>GW</th>
+                        <th>NW</th>
+                        <th>GW</th>
+                        <th>NW</th>
+                      </tr>
+                    </thead>
+                    <tbody>${lbsRowsHtml}</tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between border-t border-slate-300 pt-1.5 mt-2 text-[10px] text-slate-500">
+            <span><strong>GLOBAL FURNITURE USA</strong> — Dimension & Weight Verification</span>
+            <span class="meta-sync-text font-semibold text-slate-600">${escapeHtml(metaText)}</span>
+          </div>
+        `;
+        wrapper.appendChild(slideEl);
+      }
+
+      updatePageBadges();
+    }
+
+    // ==================== NÉN ẢNH & XỬ LÝ THEO LÔ CHO 200-600+ ẢNH ====================
+    function getCompressionConfig() {
+      const preset = document.getElementById('photoCompressPreset')?.value || 'bulk600';
+      if (preset === 'bulk600') return { maxSide: 960, quality: 0.65 };
+      if (preset === 'sharp') return { maxSide: 1600, quality: 0.85 };
+      return { maxSide: 1300, quality: 0.78 };
+    }
+
+    function updateCompressPresetLabel() {
+      const cfg = getCompressionConfig();
+      showToast(`Photo optimization: max ${cfg.maxSide}px, JPEG ${Math.round(cfg.quality * 100)}%`);
+    }
+
+    function compressDataUrl(rawDataUrl, maxSide = 960, quality = 0.65, preservePng = false) {
+      return new Promise((resolve) => {
+        if (!rawDataUrl || typeof rawDataUrl !== 'string') return resolve(null);
+        const isPng = preservePng && rawDataUrl.startsWith('data:image/png');
+        const img = new Image();
+        img.onload = function() {
+          let w = img.width, h = img.height;
+          if (!w || !h) return resolve(rawDataUrl);
+          if (w > maxSide || h > maxSide) {
+            const ratio = Math.min(maxSide / w, maxSide / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          if (!isPng) {
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+          }
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            const out = isPng ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+            resolve(out.length < rawDataUrl.length ? out : rawDataUrl);
+          } catch (_) {
+            resolve(rawDataUrl);
+          }
+        };
+        img.onerror = () => resolve(rawDataUrl);
+        img.src = rawDataUrl;
+      });
+    }
+
+    function readAndCompressImageFile(file, customMaxSide = null, customQuality = null, preservePng = false) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = async function(ev) {
+          const cfg = getCompressionConfig();
+          const compressed = await compressDataUrl(ev.target.result, customMaxSide ?? cfg.maxSide, customQuality ?? cfg.quality, preservePng);
+          resolve(compressed);
+        };
+        reader.onerror = () => resolve(null);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // Xử lý 200-600+ ảnh theo từng đợt 10 ảnh để điện thoại mượt mà và không bị văng trình duyệt
+    async function processFilesInChunks(files, titleText = 'Importing Photos...') {
+      const overlay = document.getElementById('progressOverlay');
+      const fill = document.getElementById('progressBarFill');
+      const countEl = document.getElementById('progressCountText');
+      const pctEl = document.getElementById('progressPercentText');
+      document.getElementById('progressTitle').textContent = titleText;
+
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+
+      const results = [];
+      const chunkSize = 10;
+      for (let i = 0; i < files.length; i += chunkSize) {
+        const chunk = files.slice(i, i + chunkSize);
+        const compressedChunk = await Promise.all(chunk.map(f => readAndCompressImageFile(f)));
+        results.push(...compressedChunk);
+
+        const done = Math.min(i + chunkSize, files.length);
+        const pct = Math.round((done / files.length) * 100);
+        fill.style.width = `${pct}%`;
+        countEl.textContent = `${done} / ${files.length} photos`;
+        pctEl.textContent = `${pct}%`;
+
+        await new Promise(r => setTimeout(r, 20));
+      }
+
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+      return results;
+    }
+
+    document.getElementById('logoFileInput').addEventListener('change', async function(e) {
+      const file = e.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+      companyLogoUrl = await readAndCompressImageFile(file, 500, 0.9, true);
+      applyLogoUI();
+      scheduleAutoSave();
+      showToast('Company logo updated!');
+      this.value = '';
+    });
+
+    function applyLogoUI() {
+      const svgEl = document.getElementById('defaultBrandSvg');
+      const imgEl = document.getElementById('customLogoImg');
+      const hText = document.getElementById('headerLogoText');
+      const hImg = document.getElementById('headerLogoImg');
+      if (companyLogoUrl) {
+        svgEl.classList.add('hidden');
+        imgEl.src = companyLogoUrl;
+        imgEl.classList.remove('hidden');
+        if (hText) hText.classList.add('hidden');
+        if (hImg) { hImg.src = companyLogoUrl; hImg.classList.remove('hidden'); }
+      } else {
+        svgEl.classList.remove('hidden');
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        if (hText) hText.classList.remove('hidden');
+        if (hImg) { hImg.src = ''; hImg.classList.add('hidden'); }
+      }
+      renderAllPhotoPages();
+    }
+
+    // ==================== ĐỒNG BỘ META & SỐ TRANG ====================
+    function getMetaSummaryText() {
+      const d = document.getElementById('f_inspDate').value || '---';
+      const sku = document.getElementById('f_sku').value.trim() || '---';
+      const po = document.getElementById('f_po').value.trim() || '---';
+      return `Date: ${d} | SKU: ${sku} | PO: ${po}`;
+    }
+
+    function syncMeta() {
+      const text = getMetaSummaryText();
+      document.querySelectorAll('.meta-sync-text').forEach(el => el.textContent = text);
+    }
+
+    function updatePageBadges() {
+      const totalSlides = getTotalSlideCount();
+      document.querySelectorAll('.page-badge').forEach(el => {
+        const num = el.getAttribute('data-fixed-slide');
+        el.textContent = `PAGE ${num} / ${totalSlides}`;
+      });
+      const totalSlots = photoPages.length * SLOTS_PER_PAGE;
+      const filled = photoPages.reduce((acc, p) => acc + p.slots.filter(s => s.imgUrl !== null).length, 0);
+      document.getElementById('photoCounterTop').textContent = `${filled}/${totalSlots} photos (${photoPages.length} slides)`;
+    }
+
+    // ==================== CHÈN / DI CHUYỂN SLIDE Ở BẤT KỲ VỊ TRÍ NÀO ====================
+    function insertPhotoPageAfter(pageIdx) {
+      const currentTitle = photoPages[pageIdx].title || 'INSPECTION PHOTOS';
+      const nextTitle = currentTitle.includes('(Cont.)') ? currentTitle : `${currentTitle} (Cont.)`;
+      photoPages.splice(pageIdx + 1, 0, createEmptyPage(nextTitle));
+      renderAllPhotoPages();
+      scheduleAutoSave();
+      showToast(`Inserted slide right below "${currentTitle}"`);
+      setTimeout(() => {
+        const slides = document.querySelectorAll('#photoSlidesWrapper .slide-canvas');
+        if (slides[pageIdx + 1]) {
+          slides[pageIdx + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    }
+
+    function movePhotoPage(pageIdx, dir) {
+      const targetIdx = pageIdx + dir;
+      if (targetIdx < 0 || targetIdx >= photoPages.length) return;
+      const temp = photoPages[pageIdx];
+      photoPages[pageIdx] = photoPages[targetIdx];
+      photoPages[targetIdx] = temp;
+      renderAllPhotoPages();
+      scheduleAutoSave();
+      showToast(`Moved slide ${dir < 0 ? 'up' : 'down'}`);
+    }
+
+    // ==================== RENDER CÁC SLIDE ẢNH ====================
+    function renderAllPhotoPages() {
+      const wrapper = document.getElementById('photoSlidesWrapper');
+      wrapper.innerHTML = '';
+      const totalSlides = getTotalSlideCount();
+      const firstPhotoSlideNum = 4 + getMeasSlideCount();
+      const metaText = getMetaSummaryText();
+
+      photoPages.forEach((page, pageIdx) => {
+        const slideNum = firstPhotoSlideNum + pageIdx;
+        const slideEl = document.createElement('div');
+        slideEl.className = 'slide-canvas';
+
+        const headerEl = document.createElement('div');
+        headerEl.className = 'flex flex-wrap items-center justify-between border-b-2 border-[#002080] pb-2 mb-2.5 gap-2';
+
+        const logoHtml = companyLogoUrl
+          ? `<img src="${companyLogoUrl}" alt="Logo" class="h-6 max-w-[80px] object-contain rounded border border-slate-200 bg-white px-1 shrink-0">`
+          : `<span class="text-xs font-black italic text-[#002080] tracking-tight shrink-0">GLOBAL FURNITURE USA</span>`;
+
+        headerEl.innerHTML = `
+          <div class="flex items-center gap-2 w-full sm:flex-1 min-w-0">
+            ${logoHtml}
+            <div class="w-1.5 h-5 bg-[#002080] rounded-sm shrink-0"></div>
+            <input type="text" value="${escapeHtml(page.title)}"
+              oninput="photoPages[${pageIdx}].title = this.value;scheduleAutoSave()"
+              placeholder="Section Title (e.g. 9. PACKING METHOD)..."
+              class="text-xs sm:text-sm font-extrabold text-[#002080] uppercase bg-transparent border-b border-slate-200 focus:border-[#002080] focus:outline-none px-1 w-full">
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between sm:justify-end gap-1.5 w-full sm:w-auto shrink-0">
+            <span class="meta-sync-text text-[10px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 px-2 py-1 rounded">
+              ${escapeHtml(metaText)}
+            </span>
+
+            <button onclick="triggerPageBatchUpload(${pageIdx})"
+              class="no-print bg-blue-50 active:bg-blue-100 text-[#002080] border border-blue-200 text-[11px] font-bold px-2 py-1.5 rounded-lg flex items-center gap-1"
+              title="Select multiple photos for this section (auto-inserts continuation slides if > 8 photos)">
+              <i class="fa-solid fa-folder-plus"></i>
+              <span>Fill / Auto-Add</span>
+            </button>
+
+            <button onclick="insertPhotoPageAfter(${pageIdx})"
+              class="no-print bg-indigo-50 active:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold px-2 py-1.5 rounded-lg flex items-center gap-1"
+              title="Insert another slide immediately below">
+              <i class="fa-solid fa-plus"></i>
+              <span>+ Insert Next</span>
+            </button>
+
+            <div class="no-print flex items-center border border-slate-200 rounded-lg overflow-hidden">
+              <button onclick="movePhotoPage(${pageIdx}, -1)" ${pageIdx === 0 ? 'disabled' : ''}
+                class="bg-slate-50 active:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs px-2 py-1.5">
+                <i class="fa-solid fa-arrow-up"></i>
+              </button>
+              <button onclick="movePhotoPage(${pageIdx}, 1)" ${pageIdx === photoPages.length - 1 ? 'disabled' : ''}
+                class="bg-slate-50 active:bg-slate-200 disabled:opacity-30 text-slate-700 text-xs px-2 py-1.5 border-l border-slate-200">
+                <i class="fa-solid fa-arrow-down"></i>
+              </button>
+            </div>
+
+            ${photoPages.length > 1 ? `
+              <button onclick="requestDeletePage(${pageIdx})"
+                class="no-print bg-red-50 active:bg-red-100 text-red-700 border border-red-200 text-xs px-2 py-1.5 rounded-lg">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            ` : ''}
+
+            <span class="bg-[#002080] text-white text-[11px] font-bold px-2 py-1 rounded">
+              PAGE ${slideNum} / ${totalSlides}
+            </span>
+          </div>
+        `;
+
+        const gridEl = document.createElement('div');
+        gridEl.className = 'mobile-photo-grid flex-1 min-h-0';
+
+        page.slots.forEach((slot, slotIdx) => {
+          const globalPhotoNum = pageIdx * SLOTS_PER_PAGE + slotIdx + 1;
+          const card = document.createElement('div');
+          card.className = 'photo-card';
+
+          const dropzone = document.createElement('div');
+          dropzone.className = 'photo-dropzone';
+
+          if (slot.imgUrl) {
+            const img = document.createElement('img');
+            img.src = slot.imgUrl;
+            img.loading = 'lazy';
+            if (isCoverFit) img.classList.add('fit-cover');
+            img.onclick = () => triggerSingleGalleryUpload(pageIdx, slotIdx);
+            dropzone.appendChild(img);
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-btn no-print';
+            removeBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            removeBtn.onclick = (e) => {
+              e.stopPropagation();
+              photoPages[pageIdx].slots[slotIdx].imgUrl = null;
+              renderAllPhotoPages();
+              scheduleAutoSave();
+            };
+            dropzone.appendChild(removeBtn);
+          } else {
+            const placeholder = document.createElement('div');
+            placeholder.className = 'slot-placeholder flex flex-col items-center justify-center text-slate-400 p-2 text-center select-none w-full h-full';
+            placeholder.innerHTML = `
+              <i class="fa-solid fa-camera text-2xl mb-1 text-slate-300"></i>
+              <span class="text-xs font-bold text-slate-500">Photo #${globalPhotoNum}</span>
+              <span class="text-[10px] text-slate-400">Use Camera or Gallery below</span>
+            `;
+            placeholder.onclick = () => triggerSingleCameraUpload(pageIdx, slotIdx);
+            dropzone.appendChild(placeholder);
+          }
+
+          // Thanh nút lớn Camera & Gallery tối ưu chạm ngón tay trên điện thoại (ẩn khi in PDF)
+          const camBar = document.createElement('div');
+          camBar.className = 'mobile-cam-bar no-print grid grid-cols-2 border-t border-slate-200 bg-white divide-x divide-slate-200';
+          camBar.innerHTML = `
+            <button type="button" onclick="triggerSingleCameraUpload(${pageIdx}, ${slotIdx})"
+              class="py-2 px-2 text-xs font-extrabold text-[#002080] active:bg-blue-50 flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-camera"></i>
+              <span>Camera</span>
+            </button>
+            <button type="button" onclick="triggerSingleGalleryUpload(${pageIdx}, ${slotIdx})"
+              class="py-2 px-2 text-xs font-extrabold text-slate-700 active:bg-slate-100 flex items-center justify-center gap-1.5">
+              <i class="fa-regular fa-images"></i>
+              <span>Gallery</span>
+            </button>
+          `;
+
+          // Box ghi chú lỗi QC song ngữ Anh-Trung
+          const noteBox = document.createElement('div');
+          const isDefect = slot.defectNote && slot.defectNote.trim() !== '' && !slot.defectNote.startsWith('OK');
+          noteBox.className = `flex flex-col border-t px-2 py-1.5 gap-1 shrink-0 ${
+            isDefect ? 'bg-red-50/90 border-red-200' : 'bg-slate-50 border-slate-200'
+          }`;
+
+          const noteHeader = document.createElement('div');
+          noteHeader.className = 'flex items-center justify-between gap-1';
+
+          const badgeGroup = document.createElement('div');
+          badgeGroup.className = 'flex items-center gap-1';
+          badgeGroup.innerHTML = `
+            <span class="text-[10px] font-bold bg-[#002080] text-white px-1.5 py-0.5 rounded">#${globalPhotoNum}</span>
+            <span class="note-tag text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${
+              isDefect ? 'bg-red-600 text-white' : 'bg-blue-100 text-[#002080]'
+            }">Finding / Note</span>
+          `;
+
+          const quickSelect = document.createElement('select');
+          quickSelect.className = 'no-print text-[11px] text-slate-700 bg-white border border-slate-300 rounded px-1.5 py-1 focus:outline-none max-w-[135px]';
+          quickSelect.innerHTML = `
+            <option value="">+ Quick Note</option>
+            <option value="OK / Conform to Spec (合格 / 符合规格)">OK / Conform</option>
+            <option value="Minor: Surface scratch / dent (轻微表面刮伤/压痕)">Minor: Scratch/Dent</option>
+            <option value="Minor: Color shading vs master panel (轻微色差)">Minor: Color Shading</option>
+            <option value="Minor: Rough sanding / uneven finish (打磨/油漆不均)">Minor: Finish/Sanding</option>
+            <option value="Major: Open joint / gap out of tolerance (拼缝开裂)">Major: Open Joint</option>
+            <option value="Major: Structural wobble / unstable (结构摇晃)">Major: Wobble/Unstable</option>
+            <option value="Sewing / stitching defect (车缝不良/跳线)">Sewing Defect</option>
+            <option value="Carton / Shipping mark / Label check (纸箱/唛头检查)">Packing/Mark Check</option>
+            <option value="ISTA Drop Test / Moisture check passed (跌落/含水率合格)">Test Passed</option>
+          `;
+
+          noteHeader.appendChild(badgeGroup);
+          noteHeader.appendChild(quickSelect);
+
+          const textarea = document.createElement('textarea');
+          textarea.rows = 2;
+          textarea.value = slot.defectNote || '';
+          textarea.placeholder = `Finding point / remark #${globalPhotoNum}...`;
+          textarea.className = `w-full text-xs leading-snug bg-transparent focus:outline-none resize-none ${
+            isDefect ? 'font-bold text-red-700' : 'font-medium text-slate-700'
+          }`;
+
+          function updateStyle(val) {
+            photoPages[pageIdx].slots[slotIdx].defectNote = val;
+            const flag = val.trim() !== '' && !val.startsWith('OK');
+            noteBox.className = `flex flex-col border-t px-2 py-1.5 gap-1 shrink-0 ${
+              flag ? 'bg-red-50/90 border-red-200' : 'bg-slate-50 border-slate-200'
+            }`;
+            const tagEl = noteHeader.querySelector('.note-tag');
+            tagEl.className = `note-tag text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded ${
+              flag ? 'bg-red-600 text-white' : 'bg-blue-100 text-[#002080]'
+            }`;
+            textarea.className = `w-full text-xs leading-snug bg-transparent focus:outline-none resize-none ${
+              flag ? 'font-bold text-red-700' : 'font-medium text-slate-700'
+            }`;
+            scheduleAutoSave();
+          }
+
+          textarea.oninput = (e) => updateStyle(e.target.value);
+          quickSelect.onchange = (e) => {
+            if (!e.target.value) return;
+            const cur = textarea.value.trim();
+            const next = cur ? `${cur}; ${e.target.value}` : e.target.value;
+            textarea.value = next;
+            updateStyle(next);
+            e.target.value = '';
+          };
+
+          noteBox.appendChild(noteHeader);
+          noteBox.appendChild(textarea);
+
+          card.appendChild(dropzone);
+          card.appendChild(camBar);
+          card.appendChild(noteBox);
+          gridEl.appendChild(card);
+        });
+
+        slideEl.appendChild(headerEl);
+        slideEl.appendChild(gridEl);
+        wrapper.appendChild(slideEl);
+      });
+
+      updatePageBadges();
+    }
+
+    function toggleImageFit() {
+      isCoverFit = !isCoverFit;
+      document.getElementById('fitToggleText').textContent = isCoverFit ? 'Cover' : 'Contain';
+      renderAllPhotoPages();
+      scheduleAutoSave();
+    }
+
+    function sortFilesNaturally(fileList) {
+      return Array.from(fileList)
+        .filter(f => f.type.startsWith('image/'))
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+    }
+
+    // Batch upload toàn bộ (200-600+ ảnh)
+    document.getElementById('globalBatchInput').addEventListener('change', async function(e) {
+      const files = sortFilesNaturally(e.target.files);
+      if (!files.length) return;
+
+      let emptyTargets = [];
+      photoPages.forEach((p, pIdx) => {
+        p.slots.forEach((s, sIdx) => {
+          if (s.imgUrl === null) emptyTargets.push({ pIdx, sIdx });
+        });
+      });
+
+      while (emptyTargets.length < files.length) {
+        const newIdx = photoPages.length;
+        photoPages.push(createEmptyPage(`ADDITIONAL INSPECTION PHOTOS - PART ${newIdx + 1}`));
+        for (let sIdx = 0; sIdx < SLOTS_PER_PAGE; sIdx++) emptyTargets.push({ pIdx: newIdx, sIdx });
+      }
+
+      const compressedList = await processFilesInChunks(files, `Importing ${files.length} Photos...`);
+      compressedList.forEach((url, i) => {
+        const { pIdx, sIdx } = emptyTargets[i];
+        photoPages[pIdx].slots[sIdx].imgUrl = url;
+      });
+
+      renderAllPhotoPages();
+      scheduleAutoSave();
+      showToast(`Imported ${files.length} photos!`);
+      this.value = '';
+    });
+
+    // Nạp nhiều ảnh vào 1 mục cụ thể (tự động chèn thêm slide liền kề nếu vượt quá 8 ô)
+    function triggerPageBatchUpload(pageIdx) {
+      targetPageIndexForBatch = pageIdx;
+      document.getElementById('pageBatchInput').click();
+    }
+
+    document.getElementById('pageBatchInput').addEventListener('change', async function(e) {
+      const files = sortFilesNaturally(e.target.files);
+      if (!files.length || targetPageIndexForBatch === null) return;
+
+      const startPageIdx = targetPageIndexForBatch;
+      const baseTitle = photoPages[startPageIdx].title || 'INSPECTION PHOTOS';
+      const contTitle = baseTitle.includes('(Cont.)') ? baseTitle : `${baseTitle} (Cont.)`;
+
+      let emptyIndices = photoPages[startPageIdx].slots
+        .map((s, idx) => s.imgUrl === null ? idx : -1)
+        .filter(i => i !== -1);
+      if (emptyIndices.length === 0) {
+        emptyIndices = Array.from({ length: SLOTS_PER_PAGE }, (_, i) => i);
+      }
+
+      const targets = emptyIndices.map(sIdx => ({ pIdx: startPageIdx, sIdx }));
+      let extraPagesInserted = 0;
+
+      while (targets.length < files.length) {
+        extraPagesInserted++;
+        const insertAt = startPageIdx + extraPagesInserted;
+        photoPages.splice(insertAt, 0, createEmptyPage(contTitle));
+        for (let sIdx = 0; sIdx < SLOTS_PER_PAGE; sIdx++) {
+          targets.push({ pIdx: insertAt, sIdx });
+        }
+      }
+
+      const compressedList = await processFilesInChunks(files, `Importing ${files.length} photos...`);
+      compressedList.forEach((url, i) => {
+        const { pIdx, sIdx } = targets[i];
+        photoPages[pIdx].slots[sIdx].imgUrl = url;
+      });
+
+      renderAllPhotoPages();
+      scheduleAutoSave();
+      if (extraPagesInserted > 0) {
+        showToast(`Added ${files.length} photos & inserted ${extraPagesInserted} slide(s) right below!`);
+      } else {
+        showToast(`Added ${files.length} photos to section!`);
+      }
+      targetPageIndexForBatch = null;
+      this.value = '';
+    });
+
+    // Chụp ảnh trực tiếp từ Camera sau hoặc chọn từ Gallery cho từng ô
+    function triggerSingleCameraUpload(pageIdx, slotIdx) {
+      targetSlotLocation = { pageIdx, slotIdx };
+      document.getElementById('singleCameraInput').click();
+    }
+
+    function triggerSingleGalleryUpload(pageIdx, slotIdx) {
+      targetSlotLocation = { pageIdx, slotIdx };
+      document.getElementById('singleGalleryInput').click();
+    }
+
+    async function handleSingleSlotFile(file) {
+      if (!file || !targetSlotLocation) return;
+      const { pageIdx, slotIdx } = targetSlotLocation;
+      photoPages[pageIdx].slots[slotIdx].imgUrl = await readAndCompressImageFile(file);
+      renderAllPhotoPages();
+      scheduleAutoSave();
+      targetSlotLocation = null;
+    }
+
+    document.getElementById('singleCameraInput').addEventListener('change', function(e) {
+      handleSingleSlotFile(e.target.files[0]);
+      this.value = '';
+    });
+
+    document.getElementById('singleGalleryInput').addEventListener('change', function(e) {
+      handleSingleSlotFile(e.target.files[0]);
+      this.value = '';
+    });
+
+    // ==================== BUILD / RESTORE / SAVE / LOAD JSON ====================
+    function getRadioValue(name) {
+      const el = document.querySelector(`input[name="${name}"]:checked`);
+      return el ? el.value : '';
+    }
+
+    function setRadioValue(name, val) {
+      const el = document.querySelector(`input[name="${name}"][value="${val}"]`);
+      if (el) el.checked = true;
+    }
+
+    function buildReportPayload() {
+      return {
+        reportType: 'PPSA_GLOBAL_FURNITURE_USA',
+        version: '2.1_MOBILE',
+        savedAt: new Date().toISOString(),
+        companyLogoUrl,
+        isCoverFit,
+        sec1: {
+          customer: document.getElementById('f_customer').value,
+          vendor: document.getElementById('f_vendor').value,
+          po: document.getElementById('f_po').value,
+          sku: document.getElementById('f_sku').value,
+          inspDate: document.getElementById('f_inspDate').value,
+          location: document.getElementById('f_location').value,
+          inspector: document.getElementById('f_inspector').value,
+          reportDate: document.getElementById('f_reportDate').value,
+          reviewBy: document.getElementById('f_reviewBy').value,
+          reviewDate: document.getElementById('f_reviewDate').value
+        },
+        sec2: {
+          typeEvent: document.getElementById('chk_type_event').checked,
+          typePpsa: document.getElementById('chk_type_ppsa').checked,
+          typePsi: document.getElementById('chk_type_psi').checked,
+          lvlNormal: document.getElementById('chk_lvl_normal').checked,
+          lvlFixed: document.getElementById('chk_lvl_fixed').checked,
+          aqlMinor: document.getElementById('chk_aql_minor').checked,
+          aqlMajor: document.getElementById('chk_aql_major').checked,
+          aqlCritical: document.getElementById('chk_aql_critical').checked,
+          specCustomer: document.getElementById('chk_spec_customer').checked,
+          specGlobal: document.getElementById('chk_spec_global').checked
+        },
+        sec4: sec4Data,
+        overallConclusion: getRadioValue('overallConclusion'),
+        referPoints: document.getElementById('f_referPoints').value,
+        sec7: {
+          result: getRadioValue('sec7Result'),
+          s7_1_complied: document.getElementById('s7_1_complied').checked,
+          s7_1_nopo: document.getElementById('s7_1_nopo').checked,
+          s7_1_disc: document.getElementById('s7_1_disc').checked,
+          s7_1_remark: document.getElementById('s7_1_remark').value,
+          s7_2_complied: document.getElementById('s7_2_complied').checked,
+          s7_2_nospec: document.getElementById('s7_2_nospec').checked,
+          s7_2_disc: document.getElementById('s7_2_disc').checked,
+          s7_2_remark: document.getElementById('s7_2_remark').value,
+          s7_3_complied: document.getElementById('s7_3_complied').checked,
+          s7_3_noman: document.getElementById('s7_3_noman').checked,
+          s7_3_disc: document.getElementById('s7_3_disc').checked,
+          s7_3_remark: document.getElementById('s7_3_remark').value
+        },
+        sec8aResult: getRadioValue('sec8aResult'),
+        sec8aData,
+        sec8bResults,
+        measRows,
+        photoPages
+      };
+    }
+
+    function applyReportPayload(data) {
+      if (!data || data.reportType !== 'PPSA_GLOBAL_FURNITURE_USA') return false;
+
+      const s1 = data.sec1 || {};
+      document.getElementById('f_customer').value = s1.customer || '';
+      document.getElementById('f_vendor').value = s1.vendor || '';
+      document.getElementById('f_po').value = s1.po || '';
+      document.getElementById('f_sku').value = s1.sku || '';
+      syncDatePair('f_inspDate', s1.inspDate || '');
+      syncTextPair('f_location', s1.location || '');
+      syncTextPair('f_inspector', s1.inspector || '');
+      syncDatePair('f_reportDate', s1.reportDate || '');
+      document.getElementById('f_reviewBy').value = s1.reviewBy || '';
+      syncDatePair('f_reviewDate', s1.reviewDate || '');
+
+      const s2 = data.sec2 || {};
+      document.getElementById('chk_type_event').checked = !!s2.typeEvent;
+      document.getElementById('chk_type_ppsa').checked = !!s2.typePpsa;
+      document.getElementById('chk_type_psi').checked = !!s2.typePsi;
+      document.getElementById('chk_lvl_normal').checked = !!s2.lvlNormal;
+      document.getElementById('chk_lvl_fixed').checked = !!s2.lvlFixed;
+      document.getElementById('chk_aql_minor').checked = !!s2.aqlMinor;
+      document.getElementById('chk_aql_major').checked = !!s2.aqlMajor;
+      document.getElementById('chk_aql_critical').checked = !!s2.aqlCritical;
+      document.getElementById('chk_spec_customer').checked = !!s2.specCustomer;
+      document.getElementById('chk_spec_global').checked = !!s2.specGlobal;
+
+      if (Array.isArray(data.sec4)) sec4Data = data.sec4;
+      renderSec4Table();
+
+      setRadioValue('overallConclusion', data.overallConclusion || 'CONFORM');
+      document.getElementById('f_referPoints').value = data.referPoints || '';
+
+      const s7 = data.sec7 || {};
+      setRadioValue('sec7Result', s7.result || 'CONFORM');
+      document.getElementById('s7_1_complied').checked = !!s7.s7_1_complied;
+      document.getElementById('s7_1_nopo').checked = !!s7.s7_1_nopo;
+      document.getElementById('s7_1_disc').checked = !!s7.s7_1_disc;
+      document.getElementById('s7_1_remark').value = s7.s7_1_remark || '';
+      document.getElementById('s7_2_complied').checked = !!s7.s7_2_complied;
+      document.getElementById('s7_2_nospec').checked = !!s7.s7_2_nospec;
+      document.getElementById('s7_2_disc').checked = !!s7.s7_2_disc;
+      document.getElementById('s7_2_remark').value = s7.s7_2_remark || '';
+      document.getElementById('s7_3_complied').checked = !!s7.s7_3_complied;
+      document.getElementById('s7_3_noman').checked = !!s7.s7_3_noman;
+      document.getElementById('s7_3_disc').checked = !!s7.s7_3_disc;
+      document.getElementById('s7_3_remark').value = s7.s7_3_remark || '';
+
+      setRadioValue('sec8aResult', data.sec8aResult || 'CONFORM');
+      if (Array.isArray(data.sec8aData)) sec8aData = data.sec8aData;
+      renderSec8aTable();
+
+      if (data.sec8bResults) sec8bResults = { ...sec8bResults, ...data.sec8bResults };
+      if (Array.isArray(data.measRows) && data.measRows.length > 0) measRows = data.measRows;
+      renderMeasurementSlides();
+
+      isCoverFit = Boolean(data.isCoverFit);
+      document.getElementById('fitToggleText').textContent = isCoverFit ? 'Cover' : 'Contain';
+
+      if (Array.isArray(data.photoPages)) photoPages = data.photoPages;
+      companyLogoUrl = data.companyLogoUrl || null;
+      syncMeta();
+      applyLogoUI();
+      return true;
+    }
+
+    function saveReportData() {
+      const payload = buildReportPayload();
+      const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const datePart = (payload.sec1.inspDate || new Date().toISOString().slice(0, 10)).replace(/[^0-9-]/g, '');
+      const skuPart = (payload.sec1.sku || payload.sec1.po || 'PPSA').trim().replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 30);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PPSA_Report_${datePart}_${skuPart}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON downloaded!');
+    }
+
+    document.getElementById('loadDataInput').addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!applyReportPayload(data)) throw new Error('Invalid');
+          scheduleAutoSave();
+          showToast('Report JSON loaded!');
+        } catch (err) {
+          showToast('Invalid PPSA JSON file.');
+        }
+      };
+      reader.readAsText(file);
+      this.value = '';
+    });
+
+    // ==================== EXPORT WORD (.DOC) KHỔ NGANG 16:9 ====================
+    function prepareImageForWord(dataUrl, maxWidth = 960, maxHeight = 720, quality = 0.85) {
+      return new Promise((resolve) => {
+        if (!dataUrl) return resolve(null);
+        const img = new Image();
+        img.onload = function() {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h) return resolve({ src: dataUrl, width: 320, height: 220 });
+          if (w > maxWidth || h > maxHeight) {
+            const ratio = Math.min(maxWidth / w, maxHeight / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve({ src: canvas.toDataURL('image/jpeg', quality), width: w, height: h });
+        };
+        img.onerror = () => resolve({ src: dataUrl, width: 320, height: 220 });
+        img.src = dataUrl;
+      });
+    }
+
+    function chkBox(val) {
+      return val ? '&#9745;' : '&#9744;';
+    }
+
+    async function exportToWord() {
+      showToast('Generating 16:9 Landscape Word file...');
+
+      const totalPages = getTotalSlideCount();
+      const firstPhotoSlideNum = 4 + getMeasSlideCount();
+      const inspDate = document.getElementById('f_inspDate').value || '';
+      const skuVal = document.getElementById('f_sku').value || '';
+      const poVal = document.getElementById('f_po').value || '';
+
+      const processedPages = [];
+      for (let pIdx = 0; pIdx < photoPages.length; pIdx++) {
+        const p = photoPages[pIdx];
+        const slots = [];
+        for (let sIdx = 0; sIdx < p.slots.length; sIdx++) {
+          const sl = p.slots[sIdx];
+          const hd = sl.imgUrl ? await prepareImageForWord(sl.imgUrl, 960, 720, 0.85) : null;
+          slots.push({ img: hd, defectNote: sl.defectNote || '' });
+        }
+        processedPages.push({ title: p.title, slots });
+      }
+
+      let sec4Html = sec4Data.map(r => `
+        <tr>
+          <td style="font-weight:bold; background:#f8fafc;">${escapeHtml(r.category)}</td>
+          <td>${chkBox(r.result==='CONFORM')} CONFORM &nbsp;&nbsp; ${chkBox(r.result==='NOT CONFORM')} NOT CONFORM &nbsp;&nbsp; ${chkBox(r.result==='REJECT')} REJECT</td>
+          <td>${escapeHtml(r.comment)}</td>
+        </tr>
+      `).join('');
+
+      let sec8aHtml = sec8aData.map(r => `
+        <tr>
+          <td style="text-align:center;">${chkBox(r.checked)}</td>
+          <td style="font-weight:bold;">${escapeHtml(r.name)}</td>
+          <td style="text-align:center;">${escapeHtml(r.size)}</td>
+          <td>${chkBox(r.result==='CONFORM')} CONFORM &nbsp; ${chkBox(r.result==='NOT CONFORM')} NOT CONFORM &nbsp; ${chkBox(r.result==='REJECT')} REJECT</td>
+          <td>${escapeHtml(r.note)}</td>
+        </tr>
+      `).join('');
+
+      let prodRowsHtml = measRows.map(r => `<tr><td>${escapeHtml(r.sku)}</td><td>${escapeHtml(r.prodSpec)}</td><td>${escapeHtml(r.prodAct)}</td></tr>`).join('');
+      let packRowsHtml = measRows.map(r => `<tr><td>${escapeHtml(r.sku)}</td><td>${escapeHtml(r.packSpec)}</td><td>${escapeHtml(r.packAct)}</td><td>${escapeHtml(r.cuft)}</td></tr>`).join('');
+      let kgRowsHtml = measRows.map(r => `<tr><td>${escapeHtml(r.sku)}</td><td>${escapeHtml(r.kgSpecGw)}</td><td>${escapeHtml(r.kgSpecNw)}</td><td>${escapeHtml(r.kgActGw)}</td><td>${escapeHtml(r.kgActNw)}</td></tr>`).join('');
+      let lbsRowsHtml = measRows.map(r => `<tr><td>${escapeHtml(r.sku)}</td><td>${escapeHtml(r.lbsSpecGw)}</td><td>${escapeHtml(r.lbsSpecNw)}</td><td>${escapeHtml(r.lbsActGw)}</td><td>${escapeHtml(r.lbsActNw)}</td></tr>`).join('');
+
+      let wordHtml = `
+      <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+      <head><meta charset='utf-8'><title>PPSA Quality Control Inspection Report</title>
+      <style>
+        @page WordSection1 { size: 29.7cm 21.0cm; mso-page-orientation: landscape; margin: 0.8cm 0.9cm; }
+        div.WordSection1 { page: WordSection1; }
+        body { font-family: 'Calibri', 'Arial', sans-serif; font-size: 9.5pt; color: #0f172a; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #94a3b8; padding: 4px 6px; }
+        th { background-color: #002080; color: #ffffff; font-weight: bold; }
+        .sec-bar { background-color: #002080; color: #ffffff; font-weight: bold; padding: 4px 8px; font-size: 10pt; margin-top: 8px; }
+        .photo-grid td { width: 25%; vertical-align: top; padding: 4px; }
+      </style></head><body><div class="WordSection1">
+
+      <table style="border:none; border-bottom: 3px solid #002080; margin-bottom: 8px;">
+        <tr>
+          <td style="border:none;">
+            <div style="font-size:15pt; font-weight:bold; color:#002080;">GLOBAL FURNITURE USA — QUALITY CONTROL INSPECTION REPORT</div>
+            <div style="font-size:10pt; font-weight:bold; color:#1e3a8a;">PRE-PRODUCTION SAMPLE AUDIT (PPSA)</div>
+          </td>
+          <td style="border:none; text-align:right; font-weight:bold; color:#002080;">PAGE 1 / ${totalPages}</td>
+        </tr>
+      </table>
+
+      <div class="sec-bar">1. REPORT INFORMATION</div>
+      <table>
+        <tr><td style="background:#f1f5f9;font-weight:bold;width:15%;">CUSTOMER:</td><td style="width:35%;">${escapeHtml(document.getElementById('f_customer').value)}</td><td style="background:#f1f5f9;font-weight:bold;width:16%;">INSPECTION DATE:</td><td style="width:34%;">${escapeHtml(inspDate)}</td></tr>
+        <tr><td style="background:#f1f5f9;font-weight:bold;">VENDOR:</td><td>${escapeHtml(document.getElementById('f_vendor').value)}</td><td style="background:#f1f5f9;font-weight:bold;">LOCATION:</td><td>${escapeHtml(document.getElementById('f_location').value)}</td></tr>
+        <tr><td style="background:#f1f5f9;font-weight:bold;">PO/PI# NO:</td><td>${escapeHtml(poVal)}</td><td style="background:#f1f5f9;font-weight:bold;">INSPECTOR:</td><td>${escapeHtml(document.getElementById('f_inspector').value)}</td></tr>
+        <tr><td style="background:#f1f5f9;font-weight:bold;">ITEM / SKU:</td><td>${escapeHtml(skuVal)}</td><td style="background:#f1f5f9;font-weight:bold;">REPORT DATE:</td><td>${escapeHtml(document.getElementById('f_reportDate').value)}</td></tr>
+        <tr><td style="background:#f1f5f9;font-weight:bold;">REVIEW BY:</td><td>${escapeHtml(document.getElementById('f_reviewBy').value)}</td><td style="background:#f1f5f9;font-weight:bold;">REVIEW DATE:</td><td>${escapeHtml(document.getElementById('f_reviewDate').value)}</td></tr>
+      </table>
+
+      <div class="sec-bar">2. INSPECTION STANDARD</div>
+      <table>
+        <tr><td style="background:#f1f5f9;font-weight:bold;width:18%;">INSPECTION TYPE:</td><td colspan="3">${chkBox(document.getElementById('chk_type_event').checked)} EVENT SAMPLE &nbsp;&nbsp; ${chkBox(document.getElementById('chk_type_ppsa').checked)} PPSA AUDIT &nbsp;&nbsp; ${chkBox(document.getElementById('chk_type_psi').checked)} PRE-SHIPMENT</td></tr>
+        <tr><td style="background:#f1f5f9;font-weight:bold;">DEFAULT LEVEL:</td><td colspan="3">ISO 2859: &nbsp; ${chkBox(document.getElementById('chk_lvl_normal').checked)} LEVEL II &nbsp;&nbsp; ${chkBox(document.getElementById('chk_lvl_fixed').checked)} FIXED SAMPLE</td></tr>
+        <tr><td style="background:#f1f5f9;font-weight:bold;">AQL RESULT:</td><td>${chkBox(document.getElementById('chk_aql_minor').checked)} MINOR &nbsp; ${chkBox(document.getElementById('chk_aql_major').checked)} MAJOR &nbsp; ${chkBox(document.getElementById('chk_aql_critical').checked)} CRITICAL</td><td style="background:#f1f5f9;font-weight:bold;">SPECIFICATION:</td><td>${chkBox(document.getElementById('chk_spec_customer').checked)} CUSTOMER &nbsp; ${chkBox(document.getElementById('chk_spec_global').checked)} GLOBAL SPEC</td></tr>
+      </table>
+
+      <br clear="all" style="page-break-before:always" />
+      <div class="sec-bar">4. INSPECTION RESULT (PAGE 2 / ${totalPages})</div>
+      <table>
+        <thead><tr><th>CATEGORY</th><th>RESULT</th><th>COMMENT</th></tr></thead>
+        <tbody>${sec4Html}</tbody>
+      </table>
+      <div style="border:1.5px solid #002080; padding:5px 8px; margin-top:6px; font-weight:bold;">
+        OVERALL CONCLUSION: ${chkBox(getRadioValue('overallConclusion')==='CONFORM')} CONFORM &nbsp;&nbsp; ${chkBox(getRadioValue('overallConclusion')==='NOT CONFORM')} NOT CONFORM &nbsp;&nbsp; ${chkBox(getRadioValue('overallConclusion')==='REJECT')} REJECT &nbsp;&nbsp;|&nbsp;&nbsp; FINDING POINTS: ${escapeHtml(document.getElementById('f_referPoints').value)}
+      </div>
+
+      <div class="sec-bar">7. PRODUCT APPEARANCE / STYLE & COLOR — RESULT: ${escapeHtml(getRadioValue('sec7Result'))}</div>
+      <table>
+        <tr><td style="width:28%;font-weight:bold;">7.1 PO / ORDER:</td><td>${chkBox(document.getElementById('s7_1_complied').checked)} COMPLIED &nbsp; ${chkBox(document.getElementById('s7_1_nopo').checked)} NO PO &nbsp; ${chkBox(document.getElementById('s7_1_disc').checked)} DISCREPANCY: ${escapeHtml(document.getElementById('s7_1_remark').value)}</td></tr>
+        <tr><td style="font-weight:bold;">7.2 SPEC / SAMPLE:</td><td>${chkBox(document.getElementById('s7_2_complied').checked)} CONSISTED &nbsp; ${chkBox(document.getElementById('s7_2_nospec').checked)} NO SPEC &nbsp; ${chkBox(document.getElementById('s7_2_disc').checked)} DISCREPANCY: ${escapeHtml(document.getElementById('s7_2_remark').value)}</td></tr>
+        <tr><td style="font-weight:bold;">7.3 MANUAL:</td><td>${chkBox(document.getElementById('s7_3_complied').checked)} ADOPTED &nbsp; ${chkBox(document.getElementById('s7_3_noman').checked)} NOT INCLUDED &nbsp; ${chkBox(document.getElementById('s7_3_disc').checked)} DISCREPANCY: ${escapeHtml(document.getElementById('s7_3_remark').value)}</td></tr>
+      </table>
+
+      <br clear="all" style="page-break-before:always" />
+      <div class="sec-bar">8. DATA MEASUREMENT CHECKLIST (PAGE 3 / ${totalPages}) — RESULT: ${escapeHtml(getRadioValue('sec8aResult'))}</div>
+      <table>
+        <thead><tr><th>CHK</th><th>INSPECTION ITEM</th><th>SAMPLE SIZE</th><th>RESULT</th><th>NOTE</th></tr></thead>
+        <tbody>${sec8aHtml}</tbody>
+      </table>
+
+      <br clear="all" style="page-break-before:always" />
+      <div class="sec-bar">8. DIMENSION & WEIGHT MEASUREMENT (${measRows.length} SKUs)</div>
+      <table>
+        <tr>
+          <td style="border:none; width:50%; vertical-align:top; padding:0 4px 0 0;">
+            <div style="font-weight:bold; color:#002080; margin-bottom:2px;">PRODUCT DIMENSION L x W x H (") — ${escapeHtml(sec8bResults.dimProd)}</div>
+            <table><thead><tr><th>SKU</th><th>SPEC</th><th>ACTUAL</th></tr></thead><tbody>${prodRowsHtml}</tbody></table>
+          </td>
+          <td style="border:none; width:50%; vertical-align:top; padding:0 0 0 4px;">
+            <div style="font-weight:bold; color:#002080; margin-bottom:2px;">PACKING DIMENSION L x W x H (") & CUFT — ${escapeHtml(sec8bResults.dimPack)}</div>
+            <table><thead><tr><th>SKU</th><th>SPEC</th><th>ACTUAL</th><th>CUFT</th></tr></thead><tbody>${packRowsHtml}</tbody></table>
+          </td>
+        </tr>
+        <tr>
+          <td style="border:none; width:50%; vertical-align:top; padding:8px 4px 0 0;">
+            <div style="font-weight:bold; color:#002080; margin-bottom:2px;">WEIGHT &lt;KG&gt; — ${escapeHtml(sec8bResults.wtKg)}</div>
+            <table><thead><tr><th>SKU</th><th>SPEC GW</th><th>SPEC NW</th><th>ACT GW</th><th>ACT NW</th></tr></thead><tbody>${kgRowsHtml}</tbody></table>
+          </td>
+          <td style="border:none; width:50%; vertical-align:top; padding:8px 0 0 4px;">
+            <div style="font-weight:bold; color:#002080; margin-bottom:2px;">WEIGHT &lt;LBS&gt; — ${escapeHtml(sec8bResults.wtLbs)}</div>
+            <table><thead><tr><th>SKU</th><th>SPEC GW</th><th>SPEC NW</th><th>ACT GW</th><th>ACT NW</th></tr></thead><tbody>${lbsRowsHtml}</tbody></table>
+          </td>
+        </tr>
+      </table>`;
+
+      processedPages.forEach((p, pIdx) => {
+        const slideNum = firstPhotoSlideNum + pIdx;
+        wordHtml += `
+        <br clear="all" style="page-break-before:always" />
+        <div class="sec-bar">${escapeHtml(p.title)} — PAGE ${slideNum} / ${totalPages} (Date: ${escapeHtml(inspDate)} | SKU: ${escapeHtml(skuVal)} | PO: ${escapeHtml(poVal)})</div>
+        <table class="photo-grid" style="margin-top:6px;">`;
+        for (let r = 0; r < 2; r++) {
+          wordHtml += `<tr>`;
+          for (let c = 0; c < 4; c++) {
+            const sIdx = r * 4 + c;
+            const gNum = pIdx * SLOTS_PER_PAGE + sIdx + 1;
+            const sl = p.slots[sIdx];
+            let imgBox = `<div style="height:165px; line-height:165px; text-align:center; color:#94a3b8; background:#f8fafc;">Photo #${gNum}</div>`;
+            if (sl.img) {
+              const ratio = Math.min(240 / sl.img.width, 165 / sl.img.height);
+              imgBox = `<div style="height:168px; text-align:center; background:#f8fafc;"><img src="${sl.img.src}" width="${Math.round(sl.img.width*ratio)}" height="${Math.round(sl.img.height*ratio)}" /></div>`;
+            }
+            wordHtml += `<td>${imgBox}<div style="border-top:1px solid #cbd5e1; padding:4px; margin-top:4px; min-height:32px; font-size:8.5pt;"><b>#${gNum}:</b> ${escapeHtml(sl.defectNote)}</div></td>`;
+          }
+          wordHtml += `</tr>`;
+        }
+        wordHtml += `</table>`;
+      });
+
+      wordHtml += `</div></body></html>`;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const datePart = (inspDate || new Date().toISOString().slice(0, 10)).replace(/[^0-9-]/g, '');
+      const skuPart = (skuVal || poVal || 'PPSA').trim().replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 30);
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `PPSA_Report_${datePart}_${skuPart}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Word report downloaded!');
+    }
+
+    // ==================== MODALS & RESET ====================
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = msg;
+      document.getElementById('confirmActionBtn').onclick = () => { onConfirm(); closeConfirmModal(); };
+      const m = document.getElementById('confirmModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const m = document.getElementById('confirmModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function requestDeletePage(pageIdx) {
+      openConfirmModal(
+        'Delete Photo Slide?',
+        `Delete "${photoPages[pageIdx].title}" and all its photos?`,
+        () => { photoPages.splice(pageIdx, 1); renderAllPhotoPages(); scheduleAutoSave(); }
+      );
+    }
+
+    function requestClearAllPhotos() {
+      openConfirmModal(
+        'Clear All Photos?',
+        'Clear all photos and notes across photo slides? Form info and SKU tables will remain intact.',
+        () => { photoPages = photoPages.map(p => createEmptyPage(p.title)); renderAllPhotoPages(); scheduleAutoSave(); }
+      );
+    }
+
+    function requestResetReport() {
+      openConfirmModal(
+        'Start New PPSA Report?',
+        'Clear all current text, SKU tables, and photos to start a fresh inspection report?',
+        async () => {
+          photoPages = defaultSections.map(title => createEmptyPage(title));
+          measRows = Array.from({ length: 4 }, () => ({
+            sku: '', prodSpec: '', prodAct: '', packSpec: '', packAct: '', cuft: '',
+            kgSpecGw: '', kgSpecNw: '', kgActGw: '', kgActNw: '',
+            lbsSpecGw: '', lbsSpecNw: '', lbsActGw: '', lbsActNw: ''
+          }));
+          sec4Data = sec4Categories.map(cat => ({ category: cat, result: 'CONFORM', comment: '' }));
+          sec8aData = sec8aItems.map(it => ({ checked: true, name: it.name, size: it.size, result: 'CONFORM', note: '' }));
+          ['f_vendor', 'f_po', 'f_sku', 'f_location', 'f_location_mob', 'f_reviewBy', 'f_referPoints', 's7_1_remark', 's7_2_remark', 's7_3_remark'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = '';
+          });
+          setInitialDates();
+          renderSec4Table();
+          renderSec8aTable();
+          renderMeasurementSlides();
+          syncMeta();
+          renderAllPhotoPages();
+          await saveToIndexedDB(buildReportPayload());
+          showToast('Started fresh PPSA report!');
+        }
+      );
+    }
+
+    // ==================== KHỞI TẠO & PHỤC HỒI DỮ LIỆU OFFLINE ====================
+    (async function initMobileApp() {
+      setInitialDates();
+      renderSec4Table();
+      renderSec8aTable();
+      renderMeasurementSlides();
+      syncMeta();
+      renderAllPhotoPages();
+
+      const savedDraft = await loadFromIndexedDB();
+      if (savedDraft && applyReportPayload(savedDraft)) {
+        showToast('Restored your offline PPSA draft!');
+      }
+    })();
+  </script>
+</body>
+</html>
